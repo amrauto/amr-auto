@@ -1,0 +1,23 @@
+
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "لنت ترمز جلو",
+      "car": "ماکسیما",
+      "brand": "اصلی",
+      "image": "",
+      "available": true,
+      "description": ""
+    },
+    {
+      "id": 2,
+      "name": "نمونه قطعه",
+      "car": "تیانا",
+      "brand": "نامشخص",
+      "image": "",
+      "available": false,
+      "description": ""
+    }
+  ]
+}
