@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>AMR AUTO | قطعات خودروهای نیسان</title>
+<meta name="description" content="فروش و تأمین قطعات خودروهای نیسان، ماکسیما، مورانو، تیانا، قشقایی، ایکس تریل و جوک">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#ed202b;--black:#090909;--card:#171717;--gray:#aaa}
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:var(--black);color:#fff;
+line-height:1.9;
+}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
+header{
+position:sticky;top:0;z-index:10;
+background:#090909ed;
+border-bottom:1px solid #292929;
+backdrop-filter:blur(12px);
+}
+.nav{
+display:flex;align-items:center;
+justify-content:space-between;
+padding:16px 0;gap:15px;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:22px;font-size:13px;color:#ddd}
+.nav-links a:hover{color:var(--red)}
+.hero{
+padding:85px 0 75px;
+background:
+radial-gradient(ellipse at 85% 40%,#50101455,transparent 55%),
+linear-gradient(120deg,#090909,#151010);
+border-bottom:1px solid #252525;
+}
+.tag{
+display:inline-block;color:#ff5961;
+border:1px solid #752329;
+padding:5px 13px;border-radius:30px;
+font-size:12px;margin-bottom:20px;
+}
+h1{font-size:clamp(34px,6vw,65px);line-height:1.5}
+h1 span{color:var(--red)}
+.hero p{color:#bbb;margin:15px 0 28px;max-width:600px}
+.btn{
+display:inline-block;background:var(--red);
+color:white;padding:12px 23px;
+border-radius:7px;font-weight:bold;
+transition:.2s;
+}
+.btn:hover{background:#bd101b;transform:translateY(-2px)}
+.btn-outline{
+background:transparent;border:1px solid #555;
+margin-right:8px;
+}
+section{padding:65px 0}
+.section-title{font-size:26px;margin-bottom:8px}
+.section-title span{color:var(--red)}
+.sub{color:#999;font-size:13px;margin-bottom:28px}
+.cars{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+.car{
+background:var(--card);border:1px solid #292929;
+border-radius:12px;padding:22px;
+transition:.2s;
+}
+.car:hover{border-color:var(--red);transform:translateY(-4px)}
+.car .symbol{font-size:28px;color:var(--red)}
+.car h3{margin:8px 0 3px}
+.car p{font-size:12px;color:#999}
+.car a{display:block;color:#ff555d;font-size:12px;margin-top:12px}
+.search-box{
+display:flex;gap:10px;margin-bottom:25px;
+}
+.search-box input{
+width:100%;background:#171717;
+border:1px solid #393939;color:white;
+border-radius:8px;padding:14px;font:inherit;
+outline:none;
+}
+.search-box input:focus{border-color:var(--red)}
+.categories{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+.category{
+background:#171717;border:1px solid #292929;
+padding:20px;border-radius:10px;
+}
+.category h3{font-size:16px}
+.category p{color:#999;font-size:12px;margin-top:5px}
+.category b{color:var(--red);font-size:12px}
+.about{
+background:linear-gradient(120deg,#171010,#101010);
+border:1px solid #332020;
+border-radius:14px;padding:30px;
+}
+.about p{color:#bbb;font-size:14px;margin-top:12px}
+.contact{
+background:#171717;text-align:center;
+border-top:1px solid #292929;
+}
+.contact p{color:#aaa;margin:10px 0 22px}
+footer{
+padding:22px 0;text-align:center;
+border-top:1px solid #292929;
+color:#777;font-size:12px;
+}
+footer span{color:var(--red)}
+@media(max-width:650px){
+.nav-links{gap:10px;font-size:11px}
+.logo{font-size:21px}
+.hero{padding:60px 0}
+.cars,.categories{grid-template-columns:repeat(2,1fr)}
+section{padding:48px 0}
+}
+@media(max-width:390px){
+.cars,.categories{grid-template-columns:1fr}
+.nav-links{gap:7px;font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a href="#" class="logo">AMR <span>AUTO</span></a>
+<nav class="nav-links">
+<a href="#cars">خودروها</a>
+<a href="#parts">قطعات</a>
+<a href="#about">درباره ما</a>
+<a href="#contact">تماس</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="hero">
+<div class="container">
+<div class="tag">تخصص در قطعات خودروهای نیسان</div>
+<h1>قدرت انتخاب،<br><span>کیفیت واقعی</span></h1>
+<p>
+مرجع تأمین و فروش قطعات خودروهای نیسان.
+قطعه موردنظرت رو پیدا کن و برای استعلام موجودی و قیمت با ما در ارتباط باش.
+</p>
+<a href="#cars" class="btn">انتخاب خودرو</a>
+<a href="#contact" class="btn btn-outline">تماس با ما</a>
+</div>
+</div>
+
+<section id="cars">
+<div class="container">
+<h2 class="section-title">خودروی <span>خودت رو انتخاب کن</span></h2>
+<p class="sub">برای مشاهده قطعات، مدل خودرو رو انتخاب کن.</p>
+
+<div class="cars">
+<div class="car"><div class="symbol">01</div><h3>نیسان ماکسیما</h3><p>قطعات تخصصی ماکسیما</p><a href="#parts">مشاهده دسته‌بندی ←</a></div>
+<div class="car"><div class="symbol">02</div><h3>نیسان مورانو</h3><p>قطعات تخصصی مورانو</p><a href="#parts">مشاهده دسته‌بندی ←</a></div>
+<div class="car"><div class="symbol">03</div><h3>نیسان تیانا</h3><p>قطعات تخصصی تیانا</p><a href="#parts">مشاهده دسته‌بندی ←</a></div>
+<div class="car"><div class="symbol">04</div><h3>نیسان قشقایی</h3><p>قطعات تخصصی قشقایی</p><a href="#parts">مشاهده دسته‌بندی ←</a></div>
+<div class="car"><div class="symbol">05</div><h3>نیسان ایکس تریل</h3><p>قطعات تخصصی ایکس تریل</p><a href="#parts">مشاهده دسته‌بندی ←</a></div>
+<div class="car"><div class="symbol">06</div><h3>نیسان جوک</h3><p>قطعات تخصصی جوک</p><a href="#parts">مشاهده دسته‌بندی ←</a></div>
+</div>
+</div>
+</section>
+
+<section id="parts">
+<div class="container">
+<h2 class="section-title">دسته‌بندی <span>قطعات</span></h2>
+<p class="sub">نام قطعه موردنظرت رو جست‌وجو کن.</p>
+
+<div class="search-box">
+<input id="search" type="search" placeholder="مثلاً لنت، کمک، دسته موتور...">
+</div>
+
+<div class="categories" id="categories">
+<div class="category"><h3>قطعات موتوری</h3><p>قطعات و لوازم موتور</p><b>استعلام موجودی ←</b></div>
+<div class="category"><h3>سیستم تعلیق</h3><p>کمک، طبق، سیبک و...</p><b>استعلام موجودی ←</b></div>
+<div class="category"><h3>سیستم ترمز</h3><p>لنت، دیسک و متعلقات</p><b>استعلام موجودی ←</b></div>
+<div class="category"><h3>برقی و الکترونیکی</h3><p>کوئل، سنسور و قطعات برقی</p><b>استعلام موجودی ←</b></div>
+<div class="category"><h3>سیستم سوخت‌رسانی</h3><p>پمپ بنزین و متعلقات</p><b>استعلام موجودی ←</b></div>
+<div class="category"><h3>قطعات مصرفی</h3><p>فیلترها و لوازم سرویس</p><b>استعلام موجودی ←</b></div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="about">
+<h2 class="section-title">درباره <span>AMR AUTO</span></h2>
+<p>
+ما در AMR AUTO با تمرکز بر قطعات خودروهای نیسان، تلاش می‌کنیم
+تجربه‌ای ساده و مطمئن برای پیدا کردن و تهیه قطعات موردنیاز فراهم کنیم.
+برای اطلاع از قیمت و موجودی قطعات با ما تماس بگیرید.
+</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<h2 class="section-title">دنبال قطعه‌ای؟ <span>با ما در ارتباط باش</span></h2>
+<p>برای استعلام قیمت، موجودی و دریافت راهنمایی با فروشگاه تماس بگیر.</p>
+<a href="tel:" class="btn">تماس با فروشگاه</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+© تمام حقوق برای <span>AMR AUTO</span> محفوظ است.
+</div>
+</footer>
+
+<script>
+const search = document.getElementById('search');
+const categories = [...document.querySelectorAll('.category')];
+
+search.addEventListener('input', () => {
+const value = search.value.trim().toLowerCase();
+categories.forEach(item => {
+item.style.display = item.innerText.toLowerCase().includes(value)
+? 'block' : 'none';
+});
+});
+</script>
+
+</body>
+</html>
