@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت AMR AUTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#f4f7ff;font-family:Vazirmatn,sans-serif}
+.container{width:min(1100px,94%);margin:auto}
+header{background:#0d1421;border-bottom:1px solid #26344a;padding:18px 0}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:#168bff}
+a{color:#75baff;text-decoration:none}
+main{padding:30px 0 60px}
+h1{font-size:26px;margin:0 0 8px}
+.muted{color:#91a0b5;font-size:13px;line-height:2}
+.panel{background:#101827;border:1px solid #25354c;border-radius:17px;padding:20px;margin:18px 0}
+input,select,textarea{
+width:100%;padding:12px;background:#0a111d;color:#fff;
+border:1px solid #30415b;border-radius:10px;font:inherit;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:#168bff}
+label{display:block;font-size:12px;color:#aab8ca;margin:12px 0 6px}
+button{
+border:0;border-radius:10px;padding:11px 16px;
+font:inherit;font-weight:700;cursor:pointer
+}
+.primary{background:#087cf0;color:white}
+.secondary{background:#1b2b41;color:#d7e8ff}
+.danger{background:#51232d;color:#ffb5bd}
+.success{background:#123d30;color:#79e3b4}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.stat{background:#0b1421;border:1px solid #26354a;padding:10px 14px;border-radius:11px;font-size:12px}
+.stat b{font-size:17px;color:#65b5ff;margin-left:5px}
+.product{
+background:#0c1421;border:1px solid #26364d;border-radius:13px;
+padding:15px;margin-top:10px
+}
+.product h3{margin:0 0 7px;font-size:15px}
+.product p{font-size:12px;color:#91a0b5;line-height:2;margin:0}
+.product-actions{display:flex;gap:8px;margin-top:12px}
+.product-actions button{flex:1;font-size:12px}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px}
+.yes{background:#123d30;color:#79e3b4}
+.no{background:#51232d;color:#ffb5bd}
+.hidden{display:none!important}
+#message{font-size:13px;color:#72c6ff;margin-top:12px}
+footer{text-align:center;color:#718096;font-size:12px;padding:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}nav{align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">AMR <span>AUTO</span></div>
+<a href="index.html">بازگشت به سایت ←</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+<section id="login" class="panel">
+<h1>ورود به پنل مدیریت 🔐</h1>
+<p class="muted">مدیریت محصولات فروشگاه AMR AUTO</p>
+<label for="password">رمز عبور</label>
+<input id="password" type="password" placeholder="رمز ورود را وارد کن">
+<div class="actions">
+<button class="primary" id="loginBtn">ورود به پنل</button>
+</div>
+<div id="loginError" class="muted"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+<h1>پنل مدیریت محصولات</h1>
+<p class="muted">مدیریت قطعات و موجودی فروشگاه</p>
+
+<div class="stats">
+<div class="stat"><b id="total">۰</b> کل قطعات</div>
+<div class="stat"><b id="available">۰</b> موجود</div>
+<div class="stat"><b id="unavailable">۰</b> ناموجود</div>
+</div>
+
+<div class="panel">
+<h2 id="formTitle" style="font-size:18px">افزودن قطعه جدید +</h2>
+<form id="productForm">
+<input type="hidden" id="editIndex" value="-1">
+
+<div class="grid">
+<div>
+<label>نام قطعه</label>
+<input id="name" required placeholder="مثلاً لنت ترمز جلو">
+</div>
+<div>
+<label>خودرو</label>
+<select id="car">
+<option>ماکسیما</option>
+<option>مورانو</option>
+<option>تیانا</option>
+<option>قشقایی</option>
+<option>ایکس تریل</option>
+<option>جوک</option>
+</select>
+</div>
+<div>
+<label>برند</label>
+<input id="brand" placeholder="مثلاً KYB">
+</div>
+<div>
+<label>دسته‌بندی</label>
+<input id="category" placeholder="مثلاً موتور، ترمز، برقی">
+</div>
+<div>
+<label>قیمت (اختیاری)</label>
+<input id="price" placeholder="مثلاً برای استعلام">
+</div>
+<div>
+<label>وضعیت موجودی</label>
+<select id="availableField">
+<option value="true">موجود</option>
+<option value="false">ناموجود</option>
+</select>
+</div>
+</div>
+
+<label>آدرس عکس قطعه (اختیاری)</label>
+<input id="image" placeholder="آدرس تصویر">
+
+<label>توضیحات (اختیاری)</label>
+<textarea id="description" rows="3" placeholder="توضیحات قطعه..."></textarea>
+
+<div class="actions">
+<button class="primary" type="submit" id="saveBtn">ثبت قطعه</button>
+<button class="secondary" type="button" id="cancelEdit">لغو ویرایش</button>
+</div>
+</form>
+<div id="message"></div>
+</div>
+
+<div class="panel">
+<h2 style="font-size:18px">فهرست قطعات</h2>
+<input id="search" placeholder="جستجوی نام قطعه یا خودرو...">
+<div class="actions">
+<button class="success" id="exportBtn">دانلود فایل products.json</button>
+<button class="secondary" id="reloadBtn">بارگذاری دوباره از سایت</button>
+<button class="danger" id="logoutBtn">خروج از پنل</button>
+</div>
+<p class="muted">بعد از تغییر محصولات، فایل خروجی را در GitHub جایگزین فایل اصلی products.json کن.</p>
+<div id="productList"></div>
+</div>
+</section>
+</main>
+
+<footer>AMR AUTO | مدیریت فروشگاه</footer>
+
+<script>
+const PASSWORD = 'Aa2099';
+const STORAGE_KEY = 'amr_auto_admin_products';
+
+let products = [];
+let originalFormat = 'array';
+let originalExtra = {};
+let loaded = false;
+
+const $ = id => document.getElementById(id);
+const fa = n => String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+function escapeHTML(value){
+ return String(value ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function message(text){
+ $('message').textContent = text;
+}
+
+async function loadProducts(force=false){
+ if(!force){
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if(saved){
+   try{
+    const data=JSON.parse(saved);
+    products=data.products || [];
+    originalFormat=data.format || 'array';
+    originalExtra=data.extra || {};
+    loaded=true;
+    render();
+    return;
+   }catch(e){}
+  }
+ }
+
+ try{
+  const response=await fetch('./products.json?update='+Date.now());
+  if(!response.ok) throw new Error();
+  const data=await response.json();
+
+  if(Array.isArray(data)){
+   products=data;
+   originalFormat='array';
+   originalExtra={};
+  }else{
+   products=Array.isArray(data.products)?data.products:[];
+   originalFormat='object';
+   originalExtra={...data};
+   delete originalExtra.products;
+  }
+
+  loaded=true;
+  saveLocal();
+  render();
+ }catch(e){
+  $('productList').innerHTML=
+   '<p class="muted">فایل products.json بارگذاری نشد. مطمئن شو فایل در ریشه سایت وجود دارد.</p>';
+ }
+}
+
+function saveLocal(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify({
+  products,
+  format:originalFormat,
+  extra:originalExtra
+ }));
+}
+
+function render(){
+ const available=products.filter(p=>p.available!==false).length;
+ $('total').textContent=fa(products.length);
+ $('available').textContent=fa(available);
+ $('unavailable').textContent=fa(products.length-available);
+
+ const q=$('search').value.trim().toLowerCase();
+ const filtered=products
+ .map((p,i)=>({...p,_index:i}))
+ .filter(p=>
+  String(p.name||'').toLowerCase().includes(q) ||
+  String(p.car||'').toLowerCase().includes(q)
+ );
+
+ if(!filtered.length){
+  $('productList').innerHTML='<p class="muted">قطعه‌ای پیدا نشد.</p>';
+  return;
+ }
+
+ $('productList').innerHTML=filtered.map(p=>`
+ <div class="product">
+  <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+   <h3>${escapeHTML(p.name)}</h3>
+   <span class="badge ${p.available===false?'no':'yes'}">
+    ${p.available===false?'ناموجود':'موجود'}
+   </span>
+  </div>
+  <p>
+   خودرو: ${escapeHTML(p.car)} |
+   برند: ${escapeHTML(p.brand||'ثبت نشده')} |
+   دسته: ${escapeHTML(p.category||'عمومی')}
+  </p>
+  <div class="product-actions">
+   <button class="secondary" onclick="editProduct(${p._index})">ویرایش</button>
+   <button class="success" onclick="toggleStock(${p._index})">تغییر موجودی</button>
+   <button class="danger" onclick="deleteProduct(${p._index})">حذف</button>
+  </div>
+ </div>
+ `).join('');
+}
+
+function resetForm(){
+ $('productForm').reset();
+ $('editIndex').value='-1';
+ $('formTitle').textContent='افزودن قطعه جدید +';
+ $('saveBtn').textContent='ثبت قطعه';
+ $('cancelEdit').classList.add('hidden');
+}
+
+function editProduct(index){
+ const p=products[index];
+ if(!p)return;
+
+ $('editIndex').value=index;
+ $('name').value=p.name||'';
+ $('car').value=p.car||'ماکسیما';
+ $('brand').value=p.brand||'';
+ $('category').value=p.category||'';
+ $('price').value=p.price||'';
+ $('availableField').value=String(p.available!==false);
+ $('image').value=p.image||'';
+ $('description').value=p.description||'';
+
+ $('formTitle').textContent='ویرایش قطعه';
+ $('saveBtn').textContent='ذخیره تغییرات';
+ $('cancelEdit').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleStock(index){
+ if(!products[index])return;
+ products[index].available=products[index].available===false;
+ saveLocal();
+ render();
+ message('وضعیت موجودی تغییر کرد.');
+}
+
+function deleteProduct(index){
+ if(!products[index])return;
+ if(!confirm('از حذف این قطعه مطمئنی؟'))return;
+ products.splice(index,1);
+ saveLocal();
+ render();
+ message('قطعه حذف شد. برای انتشار سایت، خروجی JSON را دانلود کن.');
+}
+
+$('loginBtn').addEventListener('click',()=>{
+ if($('password').value===PASSWORD){
+  $('login').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  loadProducts();
+ }else{
+  $('loginError').textContent='رمز عبور اشتباه است.';
+ }
+});
+
+$('password').addEventListener('keydown',e=>{
+ if(e.key==='Enter')$('loginBtn').click();
+});
+
+$('productForm').addEventListener('submit',e=>{
+ e.preventDefault();
+
+ const index=Number($('editIndex').value);
+ const old=index>=0?products[index]:null;
+
+ const item={
+  ...(old||{}),
+  id:old?.id ?? (Math.max(0,...products.map(p=>Number(p.id)||0))+1),
+  name:$('name').value.trim(),
+  car:$('car').value,
+  brand:$('brand').value.trim(),
+  category:$('category').value.trim(),
+  image:$('image').value.trim(),
+  available:$('availableField').value==='true',
+  description:$('description').value.trim()
+ };
+
+ if($('price').value.trim()) item.price=$('price').value.trim();
+ else delete item.price;
+
+ if(index>=0){
+  products[index]=item;
+  message('تغییرات قطعه ذخیره شد.');
+ }else{
+  products.push(item);
+  message('قطعه جدید اضافه شد.');
+ }
+
+ saveLocal();
+ resetForm();
+ render();
+});
+
+$('cancelEdit').addEventListener('click',resetForm);
+$('search').addEventListener('input',render);
+
+$('exportBtn').addEventListener('click',()=>{
+ const output=originalFormat==='object'
+  ? {...originalExtra,products}
+  : products;
+
+ const blob=new Blob(
+  [JSON.stringify(output,null,2)],
+  {type:'application/json;charset=utf-8'}
+ );
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='products.json';
+ a.click();
+ URL.revokeObjectURL(url);
+ message('فایل products.json دانلود شد. آن را در GitHub جایگزین کن.');
+});
+
+$('reloadBtn').addEventListener('click',()=>{
+ if(confirm('تغییرات ذخیره‌شده در این مرورگر پاک و فایل اصلی سایت دوباره بارگذاری شود؟')){
+  localStorage.removeItem(STORAGE_KEY);
+  loadProducts(true);
+  message('فایل اصلی دوباره بارگذاری شد.');
+ }
+});
+
+$('logoutBtn').addEventListener('click',()=>{
+ $('dashboard').classList.add('hidden');
+ $('login').classList.remove('hidden');
+ $('password').value='';
+});
+</script>
+</body>
+</html>
