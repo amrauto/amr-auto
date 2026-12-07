@@ -3,21 +3,13 @@
   "products": [
     {
       "id": 1,
-      "name": "لنت ترمز جلو",
+      "name": "کمک فنر جلو ماکسیما",
       "car": "ماکسیما",
-      "brand": "اصلی",
+      "brand": "KYB",
+      "category": "جلوبندی",
       "image": "",
       "available": true,
-      "description": ""
-    },
-    {
-      "id": 2,
-      "name": "نمونه قطعه",
-      "car": "تیانا",
-      "brand": "نامشخص",
-      "image": "",
-      "available": false,
-      "description": ""
+      "description": "کمک فنر جلو ماکسیما، برند KYB"
     }
   ]
 }
