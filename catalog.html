@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#080b12">
 <title>کاتالوگ قطعات | AMR AUTO</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080b12;color:#f4f7ff;font-family:Vazirmatn,sans-serif}
@@ -23,19 +24,19 @@ header{border-bottom:1px solid #202b40;background:#0b101a;padding:17px 0}
 h1{font-size:clamp(25px,5vw,39px);margin:17px 0 8px}
 h1 span{color:#168bff}
 .muted{color:#8794a9;font-size:14px;line-height:2}
+.section-title{font-size:19px;margin:25px 0 15px}
 .vehicles{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:30px 0 50px}
 .vehicle{background:linear-gradient(145deg,#131e30,#0c121e);border:1px solid #263a57;border-radius:17px;padding:22px 10px;color:#fff;cursor:pointer;transition:.2s;text-align:center}
 .vehicle:hover{border-color:#168bff;transform:translateY(-4px);box-shadow:0 10px 30px #087cff20}
 .vehicle .symbol{font-size:29px;display:block;margin-bottom:9px}
 .vehicle strong{font-size:15px}
-.section-title{font-size:19px;margin:25px 0 15px}
-#catalog{display:none;padding-bottom:60px}
+#catalog,#productDetail{display:none;padding-bottom:60px}
 .toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:20px 0}
 .toolbar input,.toolbar select{width:100%;padding:13px;background:#101827;color:#fff;border:1px solid #263a57;border-radius:12px;outline:none;min-width:0}
 .toolbar input:focus,.toolbar select:focus{border-color:#168bff}
 .toolbar option{background:#101827}
 .catalog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.change{background:#10243a;color:#63b1ff;border:1px solid #245080;padding:9px 13px;border-radius:10px;cursor:pointer}
+.change,.detail-back{background:#10243a;color:#63b1ff;border:1px solid #245080;padding:10px 14px;border-radius:10px;cursor:pointer}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 22px}
 .stat{background:#101827;border:1px solid #202f46;padding:10px 14px;border-radius:12px;font-size:12px;color:#aab8ca}
 .stat b{color:#fff;font-size:15px;margin-left:5px}
@@ -51,20 +52,35 @@ h1 span{color:#168bff}
 .product h3{font-size:15px;margin:8px 0 7px}
 .details{font-size:12px;color:#8998ad;line-height:2}
 .price{font-size:13px;color:#71baff;margin-top:8px}
-.inquiry{display:block;text-align:center;margin-top:14px;background:#087cf0;color:white;padding:10px;border-radius:10px;font-size:13px;font-weight:700}
+.inquiry{display:block;text-align:center;margin-top:14px;background:#087cf0;color:white;padding:11px;border-radius:10px;font-size:13px;font-weight:700}
 .inquiry.disabled{background:#263244;color:#9aa8bb}
+.detail-button{display:block;width:100%;margin-top:10px;padding:11px;background:#142b45;color:#70baff;border:1px solid #245080;border-radius:10px;text-align:center;cursor:pointer;font-weight:700}
 .empty{text-align:center;padding:35px 10px;color:#9ba9bd;border:1px dashed #34445c;border-radius:15px}
+.detail-card{background:linear-gradient(145deg,#121b2a,#0c111b);border:1px solid #263a57;border-radius:18px;padding:18px;margin-top:15px}
+.detail-image{width:100%;height:300px;object-fit:contain;background:#0a111d;border:1px solid #1e2d43;border-radius:14px}
+.detail-title{font-size:24px;margin:20px 0 12px}
+.detail-info{color:#b4c2d5;line-height:2.5;font-size:14px}
+.detail-description{color:#d0d9e7;line-height:2.3;margin:18px 0;font-size:14px}
+.detail-price{color:#71baff;font-size:18px;font-weight:800;margin:15px 0}
 footer{border-top:1px solid #202b40;padding:24px 0;text-align:center;color:#718096;font-size:12px}
-@media(max-width:650px){.toolbar{grid-template-columns:1fr}.hero{padding-top:32px}}
+@media(max-width:650px){
+ .toolbar{grid-template-columns:1fr}
+ .hero{padding-top:32px}
+ .detail-image{height:230px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="container nav">
+<header>
+<div class="container nav">
 <a class="logo" href="index.html">AMR <span>AUTO</span></a>
 <a class="home" href="index.html">بازگشت به صفحه اصلی ←</a>
-</div></header>
+</div>
+</header>
 
 <main class="container">
+
 <section class="hero">
 <span class="tag">OFFICIAL PARTS CATALOG</span>
 <h1>کاتالوگ <span>قطعات خودرو</span></h1>
@@ -107,18 +123,29 @@ footer{border-top:1px solid #202b40;padding:24px 0;text-align:center;color:#7180
 <option value="no">فقط ناموجود</option>
 </select>
 </div>
+
 <div class="products" id="products"></div>
 </section>
+
+<section id="productDetail">
+<button class="detail-back" id="detailBack">← بازگشت به قطعات</button>
+<div class="detail-card" id="detailContent"></div>
+</section>
+
 </main>
 
-<footer><div class="container">
+<footer>
+<div class="container">
 AMR AUTO | قطعات خودروهای گروه نیسان ژاپن
-<br><br>برای استعلام قیمت و ثبت سفارش با ما در ارتباط باش.
-</div></footer>
+<br><br>
+برای استعلام قیمت و ثبت سفارش با ما در ارتباط باش.
+</div>
+</footer>
 
 <script>
 const vehicleSection=document.getElementById('vehicleSection');
 const catalog=document.getElementById('catalog');
+const detailSection=document.getElementById('productDetail');
 const productsBox=document.getElementById('products');
 const searchInput=document.getElementById('search');
 const categorySelect=document.getElementById('category');
@@ -136,7 +163,11 @@ function normalize(value){
 
 function escapeHTML(value){
  return String(value??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
  }[c]));
 }
 
@@ -156,6 +187,7 @@ async function loadProducts(){
 async function chooseCar(car){
  selectedCar=car;
  vehicleSection.style.display='none';
+ detailSection.style.display='none';
  catalog.style.display='block';
  document.getElementById('selectedCar').textContent='قطعات '+car;
  productsBox.innerHTML='<div class="empty">در حال بارگذاری قطعات...</div>';
@@ -169,9 +201,11 @@ async function chooseCar(car){
 
  categorySelect.innerHTML='<option value="">همه دسته‌بندی‌ها</option>';
  const categories=[...new Set(selectedProducts.map(p=>p.category).filter(Boolean))];
+
  categories.forEach(cat=>{
   const option=document.createElement('option');
-  option.value=cat;option.textContent=cat;
+  option.value=cat;
+  option.textContent=cat;
   categorySelect.appendChild(option);
  });
 
@@ -199,6 +233,7 @@ function renderProducts(){
 
  const total=selectedProducts.length;
  const available=selectedProducts.filter(p=>p.available!==false).length;
+
  document.getElementById('totalCount').textContent=digits(total);
  document.getElementById('availableCount').textContent=digits(available);
  document.getElementById('unavailableCount').textContent=digits(total-available);
@@ -210,9 +245,9 @@ function renderProducts(){
 
  productsBox.innerHTML=filtered.map(p=>{
   const isAvailable=p.available!==false;
-  const message=`سلام، برای قطعه ${p.name} خودروی ${p.car} از AMR AUTO استعلام قیمت دارم.`;
-  const whatsapp='https://wa.me/989912010713?text='+encodeURIComponent(message);
-  const image=p.image?`<img class="product-image" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy">`:'<div class="no-image">⚙️</div>';
+  const image=p.image
+  ? `<img class="product-image" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy">`
+  : '<div class="no-image">⚙️</div>';
 
   return `
   <article class="product">
@@ -227,10 +262,61 @@ function renderProducts(){
     دسته‌بندی: ${escapeHTML(p.category||'عمومی')}
    </div>
    ${p.price?`<div class="price">قیمت: ${escapeHTML(p.price)}</div>`:''}
-   ${isAvailable?`<a class="inquiry" href="${whatsapp}" target="_blank" rel="noopener">استعلام قیمت در واتساپ</a>`:'<span class="inquiry disabled">فعلاً ناموجود</span>'}
+   <button class="detail-button" data-detail-id="${escapeHTML(p.id)}">مشاهده جزئیات قطعه ←</button>
   </article>`;
  }).join('');
 }
+
+function openProductDetail(id){
+ const p=allProducts.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
+ const available=p.available!==false;
+ const image=p.image
+ ? `<img class="detail-image" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`
+ : '<div class="no-image">⚙️</div>';
+
+ const message=`سلام، برای قطعه ${p.name} خودروی ${p.car} از AMR AUTO استعلام قیمت دارم.`;
+ const whatsapp='https://wa.me/989912010713?text='+encodeURIComponent(message);
+
+ document.getElementById('detailContent').innerHTML=`
+  ${image}
+  <h2 class="detail-title">${escapeHTML(p.name||'قطعه خودرو')}</h2>
+
+  <div class="detail-info">
+   خودرو: ${escapeHTML(p.car||'ثبت نشده')}<br>
+   برند: ${escapeHTML(p.brand||'ثبت نشده')}<br>
+   دسته‌بندی: ${escapeHTML(p.category||'عمومی')}<br>
+   وضعیت: ${available?'موجود':'ناموجود'}
+  </div>
+
+  ${p.price?`<div class="detail-price">قیمت: ${escapeHTML(p.price)}</div>`:''}
+
+  <div class="detail-description">
+   ${escapeHTML(p.description||'برای دریافت اطلاعات بیشتر با فروشگاه تماس بگیرید.')}
+  </div>
+
+  ${available
+   ? `<a class="inquiry" href="${whatsapp}" target="_blank" rel="noopener">استعلام قیمت و سفارش در واتساپ</a>`
+   : '<span class="inquiry disabled">این قطعه فعلاً ناموجود است</span>'}
+ `;
+
+ catalog.style.display='none';
+ vehicleSection.style.display='none';
+ detailSection.style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+productsBox.addEventListener('click',function(e){
+ const button=e.target.closest('[data-detail-id]');
+ if(button)openProductDetail(button.dataset.detailId);
+});
+
+document.getElementById('detailBack').addEventListener('click',()=>{
+ detailSection.style.display='none';
+ catalog.style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+});
 
 document.querySelectorAll('.vehicle').forEach(button=>{
  button.addEventListener('click',()=>chooseCar(button.dataset.car));
@@ -238,6 +324,7 @@ document.querySelectorAll('.vehicle').forEach(button=>{
 
 document.getElementById('changeCar').addEventListener('click',()=>{
  catalog.style.display='none';
+ detailSection.style.display='none';
  vehicleSection.style.display='block';
  window.scrollTo({top:0,behavior:'smooth'});
 });
