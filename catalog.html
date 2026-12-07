@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <title>کاتالوگ قطعات | AMR AUTO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;background:#080b12;color:#f4f7ff;
+      font-family:'Vazirmatn',sans-serif;
+    }
+    a{color:inherit;text-decoration:none}
+    button,input,select{font-family:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{
+      border-bottom:1px solid #202b40;
+      background:#0b101a;padding:17px 0;
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .logo{font-size:23px;font-weight:900;letter-spacing:1px}
+    .logo span{color:#168bff}
+    .home{
+      border:1px solid #263b58;padding:9px 16px;
+      border-radius:12px;color:#b9d8ff;font-size:13px;
+    }
+    .hero{text-align:center;padding:45px 0 25px}
+    .tag{
+      display:inline-block;color:#55aaff;background:#10243a;
+      border:1px solid #1e426b;padding:6px 14px;
+      border-radius:30px;font-size:12px;
+    }
+    h1{font-size:clamp(25px,5vw,39px);margin:17px 0 8px}
+    h1 span{color:#168bff}
+    .muted{color:#8794a9;font-size:14px;line-height:2}
+    .vehicles{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+      gap:13px;margin:30px 0 50px;
+    }
+    .vehicle{
+      background:linear-gradient(145deg,#131e30,#0c121e);
+      border:1px solid #263a57;border-radius:17px;padding:22px 10px;
+      color:#fff;cursor:pointer;transition:.2s;text-align:center;
+    }
+    .vehicle:hover{
+      border-color:#168bff;transform:translateY(-4px);
+      box-shadow:0 10px 30px #087cff20;
+    }
+    .vehicle .symbol{font-size:29px;display:block;margin-bottom:9px}
+    .vehicle strong{font-size:15px}
+    .section-title{font-size:19px;margin:25px 0 15px}
+    #catalog{display:none;padding-bottom:60px}
+    .toolbar{
+      display:grid;grid-template-columns:2fr 1fr 1fr;
+      gap:10px;margin:20px 0;
+    }
+    .toolbar input,.toolbar select{
+      width:100%;padding:13px;background:#101827;
+      color:#fff;border:1px solid #263a57;border-radius:12px;
+      outline:none;min-width:0;
+    }
+    .toolbar input:focus,.toolbar select:focus{border-color:#168bff}
+    .toolbar option{background:#101827}
+    .catalog-head{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:12px;flex-wrap:wrap;
+    }
+    .change{
+      background:#10243a;color:#63b1ff;border:1px solid #245080;
+      padding:9px 13px;border-radius:10px;cursor:pointer;
+    }
+    .stats{
+      display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 22px;
+    }
+    .stat{
+      background:#101827;border:1px solid #202f46;
+      padding:10px 14px;border-radius:12px;font-size:12px;color:#aab8ca;
+    }
+    .stat b{color:#fff;font-size:15px;margin-left:5px}
+    .products{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:14px;
+    }
+    .product{
+      background:linear-gradient(145deg,#121b2a,#0c111b);
+      border:1px solid #202f46;border-radius:17px;padding:17px;
+      transition:.2s;
+    }
+    .product:hover{border-color:#168bff;transform:translateY(-3px)}
+    .product-top{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+    }
+    .product-icon{
+      width:48px;height:48px;border-radius:13px;
+      display:grid;place-items:center;background:#102b48;
+      color:#51aaff;font-size:23px;
+    }
+    .status{
+      font-size:11px;padding:5px 9px;border-radius:20px;
+    }
+    .available{background:#123a2c;color:#5ee0a4}
+    .unavailable{background:#3b2027;color:#ff8795}
+    .product h3{font-size:15px;margin:16px 0 7px}
+    .details{font-size:12px;color:#8998ad;line-height:2}
+    .inquiry{
+      display:block;text-align:center;margin-top:14px;
+      background:#087cf0;color:white;padding:10px;
+      border-radius:10px;font-size:13px;font-weight:700;
+    }
+    .inquiry.disabled{background:#263244;color:#9aa8bb}
+    .empty{
+      text-align:center;padding:35px 10px;color:#9ba9bd;
+      border:1px dashed #34445c;border-radius:15px;
+    }
+    footer{
+      border-top:1px solid #202b40;padding:24px 0;
+      text-align:center;color:#718096;font-size:12px;
+    }
+    @media(max-width:650px){
+      .toolbar{grid-template-columns:1fr}
+      .hero{padding-top:32px}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">AMR <span>AUTO</span></a>
+    <a class="home" href="index.html">بازگشت به صفحه اصلی ←</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="tag">OFFICIAL PARTS CATALOG</span>
+    <h1>کاتالوگ <span>قطعات خودرو</span></h1>
+    <p class="muted">ابتدا خودروی موردنظرت رو انتخاب کن تا قطعات مخصوصش رو ببینی.</p>
+  </section>
+
+  <section id="vehicleSection">
+    <h2 class="section-title">انتخاب خودرو</h2>
+    <div class="vehicles" id="vehicles">
+      <button class="vehicle" data-car="ماکسیما"><span class="symbol">🚘</span><strong>ماکسیما</strong></button>
+      <button class="vehicle" data-car="مورانو"><span class="symbol">🚙</span><strong>مورانو</strong></button>
+      <button class="vehicle" data-car="تیانا"><span class="symbol">🚗</span><strong>تیانا</strong></button>
+      <button class="vehicle" data-car="قشقایی"><span class="symbol">🚙</span><strong>قشقایی</strong></button>
+      <button class="vehicle" data-car="ایکس تریل"><span class="symbol">🚘</span><strong>ایکس تریل</strong></button>
+      <button class="vehicle" data-car="جوک"><span class="symbol">🚗</span><strong>جوک</strong></button>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="catalog-head">
+      <div>
+        <span class="tag">SELECTED VEHICLE</span>
+        <h2 class="section-title" id="selectedCar">قطعات خودرو</h2>
+      </div>
+      <button class="change" id="changeCar">تغییر خودرو ↻</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="totalCount">۰</b> کل قطعات</div>
+      <div class="stat"><b id="availableCount">۰</b> موجود</div>
+      <div class="stat"><b id="unavailableCount">۰</b> ناموجود</div>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="جستجوی نام قطعه...">
+      <select id="category">
+        <option value="">همه دسته‌بندی‌ها</option>
+      </select>
+      <select id="stock">
+        <option value="">همه وضعیت‌ها</option>
+        <option value="yes">فقط موجود</option>
+        <option value="no">فقط ناموجود</option>
+      </select>
+    </div>
+
+    <div class="products" id="products"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    AMR AUTO | قطعات خودروهای گروه نیسان ژاپن
+    <br><br>
+    برای استعلام قیمت و ثبت سفارش با ما در ارتباط باش.
+  </div>
+</footer>
+
+<script>
+  const vehicleSection = document.getElementById('vehicleSection');
+  const catalog = document.getElementById('catalog');
+  const productsBox = document.getElementById('products');
+  const searchInput = document.getElementById('search');
+  const categorySelect = document.getElementById('category');
+  const stockSelect = document.getElementById('stock');
+
+  let allProducts = [];
+  let selectedProducts = [];
+  let selectedCar = '';
+
+  const digits = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+  async function loadProducts() {
+    try {
+      const response = await fetch('./products.json');
+      if (!response.ok) throw new Error('فایل محصولات پیدا نشد');
+
+      const data = await response.json();
+      allProducts = Array.isArray(data) ? data : (data.products || []);
+    } catch (error) {
+      productsBox.innerHTML =
+        '<div class="empty">بارگذاری محصولات انجام نشد. فایل products.json را بررسی کن.</div>';
+    }
+  }
+
+  function normalize(value) {
+    return String(value || '').trim().replace(/ي/g,'ی').replace(/ك/g,'ک');
+  }
+
+  async function chooseCar(car) {
+    selectedCar = car;
+    vehicleSection.style.display = 'none';
+    catalog.style.display = 'block';
+    document.getElementById('selectedCar').textContent = 'قطعات ' + car;
+
+    productsBox.innerHTML = '<div class="empty">در حال بارگذاری قطعات...</div>';
+
+    if (!allProducts.length) await loadProducts();
+
+    selectedProducts = allProducts.filter(p =>
+      normalize(p.car) === normalize(car)
+    );
+
+    categorySelect.innerHTML =
+      '<option value="">همه دسته‌بندی‌ها</option>';
+
+    const categories = [...new Set(
+      selectedProducts.map(p => p.category).filter(Boolean)
+    )];
+
+    categories.forEach(cat => {
+      const option = document.createElement('option');
+      option.value = cat;
+      option.textContent = cat;
+      categorySelect.appendChild(option);
+    });
+
+    searchInput.value = '';
+    categorySelect.value = '';
+    stockSelect.value = '';
+    renderProducts();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function renderProducts() {
+    const query = normalize(searchInput.value);
+    const category = categorySelect.value;
+    const stock = stockSelect.value;
+
+    let filtered = selectedProducts.filter(p => {
+      const matchesName = normalize(p.name).includes(query);
+      const matchesCategory = !category || p.category === category;
+      const isAvailable = p.available !== false;
+      const matchesStock = !stock ||
+        (stock === 'yes' && isAvailable) ||
+        (stock === 'no' && !isAvailable);
+
+      return matchesName && matchesCategory && matchesStock;
+    });
+
+    filtered.sort((a,b) =>
+      Number(b.available !== false) - Number(a.available !== false)
+    );
+
+    const total = selectedProducts.length;
+    const available = selectedProducts.filter(p => p.available !== false).length;
+
+    document.getElementById('totalCount').textContent = digits(total);
+    document.getElementById('availableCount').textContent = digits(available);
+    document.getElementById('unavailableCount').textContent = digits(total - available);
+
+    if (!filtered.length) {
+      productsBox.innerHTML = '<div class="empty">قطعه‌ای با این مشخصات پیدا نشد.</div>';
+      return;
+    }
+
+    productsBox.innerHTML = filtered.map(p => {
+      const isAvailable = p.available !== false;
+      const message = `سلام، برای قطعه ${p.name} خودروی ${p.car} از AMR AUTO استعلام قیمت دارم.`;
+      const whatsapp = 'https://wa.me/989912010713?text=' + encodeURIComponent(message);
+
+      return `
+        <article class="product">
+          <div class="product-top">
+            <div class="product-icon">⚙️</div>
+            <span class="status ${isAvailable ? 'available' : 'unavailable'}">
+              ${isAvailable ? '● موجود' : '● ناموجود'}
+            </span>
+          </div>
+          <h3>${escapeHTML(p.name || 'قطعه خودرو')}</h3>
+          <div class="details">
+            خودرو: ${escapeHTML(p.car || selectedCar)}<br>
+            برند: ${escapeHTML(p.brand || 'درج نشده')}<br>
+            دسته‌بندی: ${escapeHTML(p.category || 'عمومی')}
+          </div>
+          ${
+            isAvailable
+              ? `<a class="inquiry" href="${whatsapp}" target="_blank" rel="noopener">استعلام قیمت در واتساپ</a>`
+              : `<span class="inquiry disabled">فعلاً ناموجود</span>`
+          }
+        </article>
+      `;
+    }).join('');
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[char]));
+  }
+
+  document.querySelectorAll('.vehicle').forEach(button => {
+    button.addEventListener('click', () => chooseCar(button.dataset.car));
+  });
+
+  document.getElementById('changeCar').addEventListener('click', () => {
+    catalog.style.display = 'none';
+    vehicleSection.style.display = 'block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  searchInput.addEventListener('input', renderProducts);
+  categorySelect.addEventListener('change', renderProducts);
+  stockSelect.addEventListener('change', renderProducts);
+</script>
+</body>
+</html>
