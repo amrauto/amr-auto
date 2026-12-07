@@ -4,438 +4,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>AMR AUTO | فروشگاه تخصصی قطعات نیسان</title>
-<meta name="description" content="فروش و تأمین قطعات خودروهای نیسان">
-
+<title>AMR AUTO | قطعات اصلی نیسان</title>
+<meta name="description" content="کاتالوگ تخصصی قطعات خودروهای نیسان">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-
-:root{
- --bg:#090909;
- --panel:#151515;
- --red:#e51d2a;
- --white:#fff;
- --muted:#999;
- --line:#292929;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);color:var(--white);
- font-family:'Vazirmatn',Tahoma,sans-serif;
- line-height:1.9;
-}
-a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-.container{width:91%;max-width:1200px;margin:auto}
-header{
- position:sticky;top:0;z-index:20;
- background:#090909f5;
- border-bottom:1px solid var(--line);
- backdrop-filter:blur(15px);
-}
-.nav{
- display:flex;align-items:center;
- justify-content:space-between;
- min-height:76px;gap:15px;
-}
-.logo{font-size:27px;font-weight:900;direction:ltr}
-.logo span{color:var(--red)}
-.nav-links{display:flex;gap:25px;font-size:13px;color:#ddd}
-.nav-links a:hover{color:var(--red)}
-.nav-contact{
- background:var(--red);padding:8px 17px;
- border-radius:6px;font-size:12px;font-weight:700;
-}
-.hero{
- position:relative;overflow:hidden;
- min-height:470px;display:flex;align-items:center;
- background:
- radial-gradient(ellipse at 85% 50%,#8d101b66,transparent 45%),
- linear-gradient(110deg,#090909 20%,#211012 100%);
- border-bottom:1px solid var(--line);
-}
-.hero:after{
- content:"AMR";
- position:absolute;left:-20px;bottom:-100px;
- font-size:260px;font-weight:900;
- color:#ffffff08;direction:ltr;
- pointer-events:none;
-}
-.hero-content{position:relative;z-index:2;padding:75px 0}
-.eyebrow{
- display:inline-block;color:#ff5963;
- border:1px solid #6e2228;
- background:#e51d2a14;
- border-radius:30px;padding:5px 15px;
- font-size:12px;margin-bottom:20px;
-}
-.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.4;font-weight:900}
-.hero h1 span{color:var(--red)}
-.hero p{color:#bbb;max-width:560px;margin:17px 0 28px;font-size:14px}
-.btn{
- display:inline-block;background:var(--red);
- padding:12px 24px;border-radius:6px;
- font-weight:800;font-size:13px;
- transition:.2s;
-}
-.btn:hover{background:#b91420;transform:translateY(-3px)}
-.btn-dark{border:1px solid #555;background:transparent;margin-right:8px}
-.section{padding:70px 0}
-.section-head{margin-bottom:28px}
-.section-head h2{font-size:27px;font-weight:900}
-.section-head h2 span{color:var(--red)}
-.section-head p{font-size:13px;color:var(--muted);margin-top:5px}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:13px;margin-top:-1px;
-}
-.stat{
- background:#111;border:1px solid var(--line);
- padding:20px;text-align:center;
-}
-.stat strong{display:block;color:var(--red);font-size:22px}
-.stat small{color:#aaa;font-size:12px}
-.cars{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:16px;
-}
-.car{
- position:relative;overflow:hidden;
- min-height:170px;padding:22px;
- background:linear-gradient(140deg,#1d1d1d,#101010);
- border:1px solid #303030;border-radius:10px;
- cursor:pointer;transition:.25s;
-}
-.car:hover,.car.active{
- border-color:var(--red);
- transform:translateY(-4px);
- box-shadow:0 10px 35px #e51d2a18;
-}
-.car .number{
- color:var(--red);font-size:12px;font-weight:900;
- direction:ltr;text-align:right;
-}
-.car h3{font-size:20px;margin-top:12px}
-.car p{font-size:12px;color:#999}
-.car .arrow{color:var(--red);font-size:20px;margin-top:10px}
-.car:after{
- content:"";position:absolute;
- width:120px;height:120px;
- border:1px solid #ffffff0b;
- border-radius:50%;left:-35px;bottom:-55px;
-}
-.car.active:before{
- content:"انتخاب شده";
- position:absolute;left:12px;top:12px;
- font-size:10px;color:#ff737a;
-}
-.search-area{
- background:linear-gradient(120deg,#1a1112,#121212);
- border:1px solid #382124;
- border-radius:12px;padding:25px;
-}
-.search-area h3{font-size:20px;margin-bottom:5px}
-.search-area p{color:#999;font-size:12px;margin-bottom:17px}
-.search{
- display:flex;gap:10px;
-}
-.search input{
- flex:1;min-width:0;background:#090909;
- border:1px solid #444;color:white;
- padding:13px 15px;border-radius:7px;
- outline:none;font-size:13px;
-}
-.search input:focus{border-color:var(--red)}
-.search button{
- border:0;background:var(--red);color:white;
- padding:0 22px;border-radius:7px;
- font-weight:800;cursor:pointer;
-}
-.categories{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:14px;
-}
-.category{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:9px;padding:20px;
- transition:.2s;
-}
-.category:hover{border-color:var(--red)}
-.category .icon{
- width:43px;height:43px;
- display:grid;place-items:center;
- border-radius:9px;background:#e51d2a18;
- color:#ff4b56;font-size:21px;
- margin-bottom:13px;
-}
-.category h3{font-size:15px}
-.category p{font-size:12px;color:#999;margin-top:5px}
-.category small{display:block;color:#ff555e;margin-top:12px;font-size:11px}
-.products{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:15px;
-}
-.product{
- border:1px solid var(--line);
- border-radius:10px;overflow:hidden;background:#141414;
-}
-.product-image{
- height:155px;display:grid;place-items:center;
- background:linear-gradient(140deg,#262020,#101010);
- font-size:42px;color:#e51d2a;
-}
-.product-info{padding:17px}
-.product-info h3{font-size:15px}
-.product-info p{color:#999;font-size:12px;margin:5px 0 13px}
-.product-info a{font-size:12px;color:#ff555e}
-.product-info .status{color:#aaa;font-size:11px}
-.about{
- background:linear-gradient(120deg,#1a1011,#111);
- border:1px solid #382124;
- border-radius:12px;padding:35px;
-}
-.about h2{font-size:25px}
-.about h2 span{color:var(--red)}
-.about p{color:#aaa;font-size:13px;margin-top:12px;max-width:750px}
-.contact{
- text-align:center;
- background:radial-gradient(ellipse at center,#3b1014,#0c0c0c 70%);
- border-top:1px solid #32191c;
-}
-.contact h2{font-size:28px}
-.contact h2 span{color:var(--red)}
-.contact p{color:#aaa;margin:10px 0 23px;font-size:13px}
-footer{padding:25px 0;border-top:1px solid var(--line);color:#888;font-size:11px}
-.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer b{color:var(--red)}
-.empty{color:#aaa;font-size:13px;padding:15px;grid-column:1/-1}
-@media(max-width:700px){
- .nav{min-height:65px}
- .logo{font-size:22px}
- .nav-links{gap:12px;font-size:11px}
- .nav-contact{display:none}
- .hero{min-height:390px}
- .hero-content{padding:60px 0}
- .cars,.categories,.products{grid-template-columns:repeat(2,1fr)}
- .section{padding:50px 0}
- .stats{gap:6px}
- .stat{padding:13px 5px}
- .stat strong{font-size:18px}
- .search{flex-direction:column}
- .search button{padding:12px}
-}
-@media(max-width:390px){
- .cars,.categories,.products{grid-template-columns:1fr}
- .nav-links{gap:8px;font-size:10px}
- .hero h1{font-size:36px}
-}
+:root{--red:#ed2638;--bg:#090a0d;--panel:#121419;--muted:#9a9da7;--line:#262932}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Vazirmatn,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+header{height:75px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#090a0df2;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
+nav{display:flex;gap:22px;font-size:13px;color:#ddd}
+.hero{padding:75px 7% 65px;background:radial-gradient(ellipse at 80% 10%,#63131c66,transparent 55%),linear-gradient(120deg,#15171d,#090a0d)}
+.tag{color:#ff6875;font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(34px,6vw,65px);line-height:1.35;margin:15px 0}
+h1 span{color:var(--red)}
+.hero p{color:#b4b6bf;max-width:570px;line-height:2}
+.btn{display:inline-block;background:var(--red);padding:12px 22px;border-radius:8px;font-weight:800;border:0;color:white;cursor:pointer}
+.btn.dark{background:#242730}
+.section{padding:45px 6%}
+.section-title{font-size:25px;font-weight:900;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 25px}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.car{background:var(--panel);border:1px solid var(--line);padding:20px 10px;border-radius:12px;text-align:center;cursor:pointer;transition:.2s}
+.car:hover,.car.active{border-color:var(--red);background:#241216}
+.car strong{display:block;font-size:15px;margin-top:8px}
+.car small{color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{background:#15171d;color:white;border:1px solid var(--line);padding:12px;border-radius:8px;min-width:170px;outline:none}
+input:focus,select:focus{border-color:var(--red)}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.product img{width:100%;height:160px;object-fit:cover;background:#20232b}
+.no-image{height:160px;display:grid;place-items:center;background:linear-gradient(135deg,#252831,#101116);color:#747985;font-size:42px}
+.product-info{padding:15px}
+.product h3{margin:0 0 8px;font-size:16px}
+.product p{font-size:12px;color:var(--muted);line-height:1.8}
+.status{font-size:11px;color:#64d99b;background:#123322;padding:5px 9px;border-radius:20px;display:inline-block}
+.status.out{color:#ff8a91;background:#421b20}
+.inquiry{display:block;text-align:center;margin-top:12px;background:#282b34;padding:10px;border-radius:7px;font-size:12px;font-weight:700}
+.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border-radius:12px;grid-column:1/-1}
+.about{background:#111319;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.contact{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:10px}
+.contact b{display:block;margin-bottom:8px}.contact span{color:var(--muted);font-size:12px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+@media(max-width:600px){header{padding:0 5%}nav{gap:10px;font-size:11px}.hero{padding:55px 6%}.section{padding:35px 5%}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="container nav">
-<a href="#" class="logo">AMR <span>AUTO</span></a>
-<nav class="nav-links">
-<a href="#cars">خودروها</a>
-<a href="#parts">قطعات</a>
-<a href="#products">محصولات</a>
-<a href="#about">درباره ما</a>
-</nav>
-<a href="#contact" class="nav-contact">ارتباط با فروشگاه</a>
-</div>
+ <a class="logo" href="#">AMR <span>AUTO</span></a>
+ <nav><a href="#cars">خودروها</a><a href="#catalog">کاتالوگ</a><a href="#contact">تماس</a></nav>
 </header>
 
-<main>
-
 <section class="hero">
-<div class="container hero-content">
-<div class="eyebrow">SPECIALIST IN NISSAN PARTS</div>
-<h1>دنیای قطعات<br><span>خودروهای نیسان</span></h1>
-<p>
-انتخاب مطمئن، دسترسی آسان و تأمین قطعات خودروهای نیسان.
-مدل خودروی خودت رو انتخاب کن و قطعه موردنیازت رو پیدا کن.
-</p>
-<a href="#cars" class="btn">انتخاب خودرو ←</a>
-<a href="#parts" class="btn btn-dark">مشاهده قطعات</a>
-</div>
+ <div class="tag">NISSAN SPECIALIST PARTS</div>
+ <h1>قدرت انتخاب،<br><span>اصالت قطعه.</span></h1>
+ <p>کاتالوگ تخصصی قطعات خودروهای نیسان؛ انتخاب خودرو، مشاهده قطعات و استعلام قیمت به ساده‌ترین شکل.</p>
+ <a class="btn" href="#cars">مشاهده کاتالوگ ←</a>
 </section>
-
-<div class="stats">
-<div class="stat"><strong>AMR</strong><small>تخصص در قطعات نیسان</small></div>
-<div class="stat"><strong>6+</strong><small>مدل خودروی تحت پوشش</small></div>
-<div class="stat"><strong>100%</strong><small>تمرکز بر نیاز مشتری</small></div>
-</div>
 
 <section class="section" id="cars">
-<div class="container">
-<div class="section-head">
-<h2>خودروی <span>خودت رو انتخاب کن</span></h2>
-<p>برای شروع، مدل خودروی موردنظرت رو انتخاب کن.</p>
-</div>
-<div class="cars" id="carList">
-<div class="car" data-car="ماکسیما">
-<div class="number">01 / NISSAN</div>
-<h3>ماکسیما</h3><p>قطعات نیسان ماکسیما</p><div class="arrow">←</div>
-</div>
-<div class="car" data-car="مورانو">
-<div class="number">02 / NISSAN</div>
-<h3>مورانو</h3><p>قطعات نیسان مورانو</p><div class="arrow">←</div>
-</div>
-<div class="car" data-car="تیانا">
-<div class="number">03 / NISSAN</div>
-<h3>تیانا</h3><p>قطعات نیسان تیانا</p><div class="arrow">←</div>
-</div>
-<div class="car" data-car="قشقایی">
-<div class="number">04 / NISSAN</div>
-<h3>قشقایی</h3><p>قطعات نیسان قشقایی</p><div class="arrow">←</div>
-</div>
-<div class="car" data-car="ایکس تریل">
-<div class="number">05 / NISSAN</div>
-<h3>ایکس تریل</h3><p>قطعات نیسان ایکس تریل</p><div class="arrow">←</div>
-</div>
-<div class="car" data-car="جوک">
-<div class="number">06 / NISSAN</div>
-<h3>جوک</h3><p>قطعات نیسان جوک</p><div class="arrow">←</div>
-</div>
-</div>
-</div>
+ <h2 class="section-title">خودروی خود را انتخاب کنید</h2>
+ <p class="sub">برای مشاهده قطعات، مدل خودرو را انتخاب کنید.</p>
+ <div class="cars" id="carList">
+  <button class="car active" data-car="همه"><div>🚘</div><strong>همه خودروها</strong><small>مشاهده همه</small></button>
+  <button class="car" data-car="ماکسیما"><div>🏎️</div><strong>ماکسیما</strong><small>MAXIMA</small></button>
+  <button class="car" data-car="مورانو"><div>🚙</div><strong>مورانو</strong><small>MURANO</small></button>
+  <button class="car" data-car="تیانا"><div>🚘</div><strong>تیانا</strong><small>TEANA</small></button>
+  <button class="car" data-car="قشقایی"><div>🚙</div><strong>قشقایی</strong><small>QASHQAI</small></button>
+  <button class="car" data-car="ایکس تریل"><div>🚙</div><strong>ایکس تریل</strong><small>X-TRAIL</small></button>
+  <button class="car" data-car="جوک"><div>🚗</div><strong>جوک</strong><small>JUKE</small></button>
+ </div>
 </section>
 
-<section class="section" id="parts">
-<div class="container">
-<div class="section-head">
-<h2>جست‌وجوی <span>قطعه موردنظر</span></h2>
-<p>نام قطعه یا مدل خودرو رو وارد کن.</p>
-</div>
-<div class="search-area">
-<h3>دنبال چه قطعه‌ای هستی؟</h3>
-<p id="selectedCar">تمام دسته‌بندی‌های قطعات</p>
-<div class="search">
-<input id="searchInput" type="search" placeholder="مثلاً لنت ترمز، کمک عقب، کوئل...">
-<button id="searchButton">جست‌وجو</button>
-</div>
-</div>
-</div>
+<section class="section" id="catalog">
+ <h2 class="section-title">کاتالوگ قطعات</h2>
+ <p class="sub" id="catalogSub">قطعات موردنظر خود را جست‌وجو کنید.</p>
+ <div class="filters">
+  <input id="search" placeholder="جست‌وجوی نام قطعه...">
+  <select id="category">
+   <option value="">همه دسته‌بندی‌ها</option>
+   <option value="موتور">قطعات موتور</option>
+   <option value="گیربکس">گیربکس</option>
+   <option value="جلوبندی">جلوبندی و تعلیق</option>
+   <option value="ترمز">ترمز</option>
+   <option value="برقی">برقی و الکترونیکی</option>
+   <option value="سوخت">سیستم سوخت‌رسانی</option>
+   <option value="خنک">خنک‌کاری</option>
+   <option value="فیلتر">فیلتر و مصرفی</option>
+   <option value="بدنه">بدنه و چراغ</option>
+  </select>
+ </div>
+ <div class="products" id="products">
+  <div class="empty">در حال بارگذاری کاتالوگ...</div>
+ </div>
 </section>
 
-<section class="section">
-<div class="container">
-<div class="section-head">
-<h2>دسته‌بندی <span>قطعات</span></h2>
-<p>دسته موردنظرت رو انتخاب کن.</p>
-</div>
-<div class="categories" id="categoryList">
-<div class="category"><div class="icon">⚙</div><h3>قطعات موتوری</h3><p>قطعات داخلی و بیرونی موتور</p><small>مشاهده دسته ←</small></div>
-<div class="category"><div class="icon">◈</div><h3>سیستم تعلیق</h3><p>کمک، طبق، سیبک و جلوبندی</p><small>مشاهده دسته ←</small></div>
-<div class="category"><div class="icon">◉</div><h3>سیستم ترمز</h3><p>لنت، دیسک و متعلقات</p><small>مشاهده دسته ←</small></div>
-<div class="category"><div class="icon">ϟ</div><h3>قطعات برقی</h3><p>کوئل، سنسور و قطعات الکترونیکی</p><small>مشاهده دسته ←</small></div>
-<div class="category"><div class="icon">⛽</div><h3>سوخت‌رسانی</h3><p>پمپ بنزین و قطعات مرتبط</p><small>مشاهده دسته ←</small></div>
-<div class="category"><div class="icon">✥</div><h3>قطعات مصرفی</h3><p>فیلترها و لوازم سرویس</p><small>مشاهده دسته ←</small></div>
-</div>
-</div>
+<section class="section about">
+ <h2 class="section-title">AMR AUTO</h2>
+ <p class="sub">مرجع معرفی و استعلام قطعات خودروهای نیسان</p>
+ <p style="color:#aaa;line-height:2;font-size:13px">برای دریافت قیمت و موجودی قطعات با ما در ارتباط باشید. اطلاعات کاتالوگ به‌مرور تکمیل می‌شود.</p>
 </section>
 
-<section class="section" id="products">
-<div class="container">
-<div class="section-head">
-<h2>ویترین <span>محصولات</span></h2>
-<p>نمونه‌ای از بخش محصولات فروشگاه؛ محصولات واقعی به‌زودی اضافه می‌شوند.</p>
-</div>
-<div class="products">
-<div class="product">
-<div class="product-image">⚙</div>
-<div class="product-info">
-<h3>قطعات موتوری نیسان</h3>
-<p>برای اطلاع از موجودی و قیمت تماس بگیرید.</p>
-<span class="status">استعلام قیمت</span>
-</div>
-</div>
-<div class="product">
-<div class="product-image">◈</div>
-<div class="product-info">
-<h3>قطعات جلوبندی نیسان</h3>
-<p>برای اطلاع از موجودی و قیمت تماس بگیرید.</p>
-<span class="status">استعلام قیمت</span>
-</div>
-</div>
-<div class="product">
-<div class="product-image">◉</div>
-<div class="product-info">
-<h3>قطعات ترمز نیسان</h3>
-<p>برای اطلاع از موجودی و قیمت تماس بگیرید.</p>
-<span class="status">استعلام قیمت</span>
-</div>
-</div>
-</div>
-</div>
+<section class="section" id="contact">
+ <h2 class="section-title">ارتباط با ما</h2>
+ <p class="sub">برای استعلام قیمت قطعه موردنظر تماس بگیرید.</p>
+ <div class="contact-grid">
+  <a class="contact" href="tel:09121028849"><b>📞 تماس تلفنی</b><span>09121028849</span></a>
+  <a class="contact" href="https://wa.me/989912010713"><b>🟢 واتساپ</b><span>09912010713</span></a>
+  <a class="contact" href="sms:09912010713"><b>✉️ ارسال پیامک</b><span>09912010713</span></a>
+ </div>
 </section>
-
-<section class="section" id="about">
-<div class="container">
-<div class="about">
-<h2>درباره <span>AMR AUTO</span></h2>
-<p>
-AMR AUTO با تمرکز بر فروش و تأمین قطعات خودروهای نیسان،
-تلاش می‌کند دسترسی به قطعات موردنیاز را برای مشتریان ساده‌تر کند.
-برای استعلام قیمت، موجودی و دریافت راهنمایی با فروشگاه در ارتباط باشید.
-</p>
-</div>
-</div>
-</section>
-
-<section class="section contact" id="contact">
-<div class="container">
-<h2>قطعه موردنظرت رو <span>پیدا نکردی؟</span></h2>
-<p>برای استعلام موجودی و قیمت با فروشگاه ارتباط بگیر.</p>
-<a href="tel:09121028849" class="btn">تماس با فروشگاه</a>
-</div>
-</section>
-
-</main>
-
-<footer>
-<div class="container footer-row">
-<div>© تمام حقوق برای <b>AMR AUTO</b> محفوظ است.</div>
-<div>قطعات تخصصی خودروهای نیسان</div>
-</div>
-</footer>
+<footer>© AMR AUTO — تمامی حقوق محفوظ است.</footer>
 
 <script>
-let selected = "";
-const cars = document.querySelectorAll(".car");
-const selectedCar = document.getElementById("selectedCar");
-const searchInput = document.getElementById("searchInput");
+let allProducts=[];
+let selectedCar="همه";
 
-cars.forEach(car=>{
- car.addEventListener("click",()=>{
-  cars.forEach(c=>c.classList.remove("active"));
-  car.classList.add("active");
-  selected = car.dataset.car;
-  selectedCar.textContent = "خودروی انتخاب‌شده: نیسان "+selected;
-  document.getElementById("parts").scrollIntoView({behavior:"smooth"});
+const productsBox=document.getElementById("products");
+const searchBox=document.getElementById("search");
+const categoryBox=document.getElementById("category");
+
+function showProducts(){
+ const term=searchBox.value.trim().toLowerCase();
+ const cat=categoryBox.value;
+ let list=allProducts.filter(p=>{
+  const carOK=selectedCar==="همه"||p.car===selectedCar;
+  const text=[p.name,p.car,p.brand,p.description,p.category].join(" ").toLowerCase();
+  const searchOK=text.includes(term);
+  const catOK=!cat||(p.category||"").includes(cat);
+  return carOK&&searchOK&&catOK;
  });
-});
-
-function searchParts(){
- const value=searchInput.value.trim();
- if(!value && !selected){
-  alert("لطفاً نام قطعه یا خودرو را وارد یا انتخاب کن.");
+ list.sort((a,b)=>Number(b.available===true)-Number(a.available===true));
+ if(!list.length){
+  productsBox.innerHTML='<div class="empty">محصولی برای نمایش پیدا نشد.</div>';
   return;
  }
- const term=value || "قطعات";
- const car=selected ? " نیسان "+selected : "";
- alert("جست‌وجوی "+term+car+" ثبت شد. برای نمایش محصولات واقعی باید کاتالوگ قطعات را اضافه کنیم.");
+ productsBox.innerHTML=list.map(p=>{
+  const available=p.available===true;
+  const image=p.image?'<img src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'" onerror="this.style.display=\'none\'">':'<div class="no-image">⚙️</div>';
+  return '<article class="product">'+image+'<div class="product-info"><h3>'+escapeHTML(p.name||"قطعه بدون نام")+'</h3><p>خودرو: '+escapeHTML(p.car||"نامشخص")+'<br>برند: '+escapeHTML(p.brand||"نامشخص")+'</p><span class="status '+(available?"":"out")+'">'+(available?"موجود":"فعلاً ناموجود")+'</span><a class="inquiry" href="https://wa.me/989912010713?text='+encodeURIComponent("سلام، قیمت و موجودی این قطعه را می‌خواستم: "+(p.name||"")+" - "+(p.car||""))+'">استعلام قیمت و موجودی</a></div></article>';
+ }).join("");
 }
-document.getElementById("searchButton").addEventListener("click",searchParts);
-searchInput.addEventListener("keydown",e=>{
- if(e.key==="Enter")searchParts();
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+document.querySelectorAll(".car").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".car").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  selectedCar=button.dataset.car;
+  showProducts();
+ });
 });
-</script>
+searchBox.addEventListener("input",showProducts);
+categoryBox.addEventListener("change",showProducts);
 
+fetch("./products.json")
+ .then(response=>{if(!response.ok)throw new Error("فایل پیدا نشد");return response.json();})
+ .then(data=>{
+  allProducts=Array.isArray(data)?data:(data.products||[]);
+  showProducts();
+ })
+ .catch(()=>{
+  productsBox.innerHTML='<div class="empty">فایل کاتالوگ بارگذاری نشد. لطفاً وجود فایل products.json را بررسی کنید.</div>';
+ });
+</script>
 </body>
 </html>
