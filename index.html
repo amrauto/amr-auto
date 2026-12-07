@@ -3,351 +3,124 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b0d">
-<meta name="description" content="کاتالوگ قطعات خودروهای نیسان در AMR AUTO؛ جست‌وجوی قطعات و استعلام قیمت.">
-<title>AMR AUTO | قطعات نیسان</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080D19">
+<meta name="description" content="AMR AUTO؛ کاتالوگ تخصصی قطعات خودروهای نیسان">
+<title>AMR AUTO | قطعات تخصصی نیسان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#0b0b0d;
-  --panel:#151519;
-  --red:#e52232;
-  --text:#f7f7f8;
-  --muted:#a3a3ad;
-  --line:#29292f;
-}
+:root{--bg:#080D19;--panel:#101A2B;--blue:#268BFF;--light:#65AEFF;--white:#F5F8FF;--muted:#91A2BD}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Tahoma,Arial,sans-serif;line-height:1.8;
-}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-.container{width:min(1120px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:10;
-  background:#101014ed;backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.nav{
-  min-height:72px;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--red)}
-.nav-links{display:flex;gap:20px;color:#ddd;font-size:13px}
-.nav-links a:hover{color:var(--red)}
-.hero{
-  padding:65px 0 42px;
-  background:radial-gradient(ellipse at 85% 20%,#59131d66,transparent 55%);
-}
-.eyebrow{color:var(--red);font-weight:bold;font-size:13px}
-.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.4;margin:12px 0}
-.hero h1 span{color:var(--red)}
-.hero p{color:var(--muted);max-width:620px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{
-  display:inline-flex;justify-content:center;align-items:center;
-  padding:11px 20px;border-radius:10px;font-weight:bold;
-  border:1px solid var(--line);cursor:pointer;
-}
-.btn-red{background:var(--red);border-color:var(--red);color:white}
-.btn-dark{background:var(--panel)}
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;margin:20px 0 35px;
-}
-.stat{
-  background:var(--panel);border:1px solid var(--line);
-  padding:15px;border-radius:13px;text-align:center;
-}
-.stat strong{display:block;font-size:25px;color:var(--red)}
-.stat small{color:var(--muted)}
-.section-title{font-size:23px;margin:20px 0 5px}
-.sub-title{color:var(--muted);font-size:13px;margin:0 0 20px}
-.catalog{
-  background:#101014;border:1px solid var(--line);
-  padding:20px;border-radius:17px;margin-bottom:50px;
-}
-.filters{
-  display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;
-  gap:10px;margin:18px 0;
-}
-.field{
-  width:100%;min-width:0;padding:12px;
-  color:white;background:#202026;border:1px solid #36363e;
-  border-radius:9px;outline:none;
-}
-.field:focus{border-color:var(--red)}
-.results-line{
-  display:flex;justify-content:space-between;gap:10px;
-  flex-wrap:wrap;color:var(--muted);font-size:13px;
-  margin:15px 0;
-}
-.products{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:13px;
-}
-.product{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;padding:16px;min-width:0;
-  display:flex;flex-direction:column;
-}
-.product:hover{border-color:#9c2530;transform:translateY(-2px)}
-.product-image{
-  height:105px;border-radius:10px;background:#202026;
-  display:flex;align-items:center;justify-content:center;
-  font-size:42px;margin-bottom:13px;overflow:hidden;
-}
-.product-image img{width:100%;height:100%;object-fit:contain}
-.product h3{font-size:15px;margin:0 0 8px}
-.meta{color:var(--muted);font-size:12px;margin-bottom:12px}
-.status{
-  display:inline-block;padding:3px 9px;border-radius:20px;
-  font-size:11px;margin-bottom:12px;width:max-content;
-}
-.available{background:#123b27;color:#72e6a1}
-.unavailable{background:#482027;color:#ff9ba5}
-.product-bottom{margin-top:auto;display:grid;gap:8px}
-.inquiry{
-  display:block;text-align:center;padding:9px;
-  background:var(--red);border-radius:8px;font-size:13px;font-weight:bold;
-}
-.empty{
-  grid-column:1/-1;text-align:center;padding:35px;
-  color:var(--muted);background:var(--panel);border-radius:12px;
-}
-.about{
-  padding:28px;background:linear-gradient(120deg,#241014,#151519);
-  border:1px solid #49212a;border-radius:16px;margin-bottom:35px;
-}
-.about p{color:var(--muted);font-size:14px}
-footer{
-  border-top:1px solid var(--line);padding:30px 0;
-  color:var(--muted);font-size:13px;
-}
-.footer-links{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
-.footer-links a{color:white;background:var(--panel);padding:8px 12px;border-radius:8px}
-@media(max-width:750px){
-  .filters{grid-template-columns:1fr 1fr}
-  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nav-links{gap:10px;font-size:11px}
-}
-@media(max-width:440px){
-  .products{grid-template-columns:1fr}
-  .stats{gap:7px}
-  .stat{padding:10px 5px}
-  .stat strong{font-size:20px}
-  .filters{grid-template-columns:1fr}
-  .logo{font-size:19px}
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Vazirmatn',Tahoma,sans-serif}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,91%);margin:auto}
+header{height:78px;border-bottom:1px solid #1B2B43;background:#080D19ed;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:900;letter-spacing:1px}
+.brand-mark{width:39px;height:39px;border:2px solid var(--blue);border-radius:11px;display:grid;place-items:center;color:var(--blue);font-weight:900;transform:skew(-8deg)}
+.brand span{color:var(--blue)}
+.nav-link{font-size:13px;color:var(--muted)}
+.nav-link:hover{color:var(--light)}
+.hero{min-height:570px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#123c7370,transparent 47%)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #268bff22;border-radius:50%;left:-150px;top:80px;box-shadow:0 0 0 45px #268bff09,0 0 0 90px #268bff06}
+.hero-content{position:relative;z-index:1;max-width:720px;padding:70px 0}
+.tag{color:var(--light);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.35;margin:20px 0;font-weight:900}
+h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:16px;max-width:570px;line-height:2.2}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:13px 24px;border-radius:10px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
+.primary{background:var(--blue);color:white;box-shadow:0 8px 30px #1675df40}
+.primary:hover{background:#0874ef;transform:translateY(-3px)}
+.secondary{border:1px solid #34445e;color:#dce8fa}
+.secondary:hover{border-color:var(--blue);color:var(--light)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:28px 0 65px}
+.feature{background:linear-gradient(145deg,#111e32,#0c1422);border:1px solid #1d304b;border-radius:15px;padding:22px}
+.feature-icon{font-size:25px;margin-bottom:12px}
+.feature h3{font-size:15px;margin:0 0 7px}
+.feature p{font-size:12px;color:var(--muted);margin:0;line-height:2}
+.section{padding:25px 0 70px}
+.section-label{font-size:12px;color:var(--blue);font-weight:800}
+.section h2{font-size:28px;margin:8px 0}
+.section>p{color:var(--muted);font-size:14px}
+.cta{margin:0 0 75px;padding:35px;border-radius:20px;border:1px solid #244c7c;background:linear-gradient(115deg,#102b4d,#101827 70%)}
+.cta h2{font-size:25px;margin:0 0 10px}
+.cta p{color:#A9BCD7;font-size:13px;margin:0 0 22px}
+footer{border-top:1px solid #1c2a40;padding:27px 0;color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+@media(max-width:650px){.hero{min-height:520px}.features{grid-template-columns:1fr}.feature{padding:17px}.cta{padding:25px}.nav-link{font-size:11px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="container nav">
-    <a class="logo" href="#">AMR <span>AUTO</span></a>
-    <nav class="nav-links">
-      <a href="#catalog">کاتالوگ قطعات</a>
-      <a href="#about">درباره ما</a>
-      <a href="#contact">ارتباط با ما</a>
-    </nav>
-  </div>
+ <div class="container nav">
+  <a class="brand" href="index.html">
+   <span class="brand-mark">A</span>
+   <div>AMR <span>AUTO</span></div>
+  </a>
+  <a class="nav-link" href="catalog.html">کاتالوگ قطعات ←</a>
+ </div>
 </header>
 
 <main>
 <section class="hero">
-  <div class="container">
-    <div class="eyebrow">NISSAN PARTS SPECIALIST</div>
-    <h1>قطعه درست،<br><span>انتخاب مطمئن.</span></h1>
-    <p>
-      کاتالوگ قطعات خودروهای نیسان در AMR AUTO.
-      خودروی خودت رو انتخاب کن، قطعه موردنظرت رو پیدا کن
-      و برای استعلام قیمت با ما در ارتباط باش.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-red" href="#catalog">مشاهده کاتالوگ قطعات</a>
-      <a class="btn btn-dark" href="https://wa.me/989912010713">استعلام در واتساپ</a>
-    </div>
+ <div class="container hero-content">
+  <div class="tag">NISSAN PARTS SPECIALIST</div>
+  <h1>قدرت انتخاب،<br><span>دقت در خرید.</span></h1>
+  <p>
+   به دنیای قطعات خودروهای نیسان خوش اومدی.
+   خودروی خودت رو انتخاب کن، قطعه موردنظرت رو پیدا کن
+   و برای استعلام قیمت با ما در ارتباط باش.
+  </p>
+  <div class="actions">
+   <a class="btn primary" href="catalog.html">ورود به کاتالوگ قطعات ↗</a>
+   <a class="btn secondary" href="https://wa.me/989912010713">ارتباط با فروشگاه</a>
   </div>
+ </div>
 </section>
 
 <div class="container">
-  <div class="stats">
-    <div class="stat"><strong id="totalCount">۰</strong><small>کل قطعات</small></div>
-    <div class="stat"><strong id="availableCount">۰</strong><small>قطعات موجود</small></div>
-    <div class="stat"><strong id="unavailableCount">۰</strong><small>فعلاً ناموجود</small></div>
-  </div>
+ <section class="features">
+  <article class="feature">
+   <div class="feature-icon">⌕</div>
+   <h3>جست‌وجوی آسان</h3>
+   <p>قطعه موردنظرت رو در کاتالوگ پیدا کن.</p>
+  </article>
+  <article class="feature">
+   <div class="feature-icon">◈</div>
+   <h3>انتخاب بر اساس خودرو</h3>
+   <p>قطعات متناسب با مدل خودروی خودت رو ببین.</p>
+  </article>
+  <article class="feature">
+   <div class="feature-icon">↗</div>
+   <h3>استعلام مستقیم</h3>
+   <p>برای قیمت و موجودی مستقیماً پیام بده.</p>
+  </article>
+ </section>
 
-  <section id="catalog" class="catalog">
-    <h2 class="section-title">کاتالوگ قطعات</h2>
-    <p class="sub-title">خودرو و قطعه موردنظرت رو انتخاب کن.</p>
+ <section class="section">
+  <div class="section-label">AMR AUTO EXPERIENCE</div>
+  <h2>همه‌چیز از انتخاب خودروی تو شروع می‌شه.</h2>
+  <p>یک مسیر ساده برای پیدا کردن قطعات موردنیازت.</p>
+ </section>
 
-    <div class="filters">
-      <select id="carFilter" class="field">
-        <option value="همه">همه خودروها</option>
-        <option value="ماکسیما">ماکسیما</option>
-        <option value="مورانا">مورانو</option>
-        <option value="تیانا">تیانا</option>
-        <option value="قشقایی">قشقایی</option>
-        <option value="ایکس تریل">ایکس تریل</option>
-        <option value="جوک">جوک</option>
-      </select>
-
-      <input id="searchInput" class="field" placeholder="جست‌وجوی نام قطعه...">
-
-      <select id="categoryFilter" class="field">
-        <option value="همه">همه دسته‌بندی‌ها</option>
-        <option value="موتور">موتور</option>
-        <option value="گیربکس">گیربکس</option>
-        <option value="جلوبندی">جلوبندی</option>
-        <option value="ترمز">ترمز</option>
-        <option value="برقی">برقی</option>
-        <option value="سوخت">سیستم سوخت</option>
-        <option value="خنک">خنک‌کننده</option>
-        <option value="فیلتر">فیلترها</option>
-        <option value="بدنه">بدنه</option>
-      </select>
-
-      <select id="stockFilter" class="field">
-        <option value="همه">موجود و ناموجود</option>
-        <option value="موجود">فقط موجودها</option>
-        <option value="ناموجود">فقط ناموجودها</option>
-      </select>
-    </div>
-
-    <div class="results-line">
-      <span id="resultCount">در حال بارگذاری...</span>
-      <span>قیمت‌ها: استعلام از فروشگاه</span>
-    </div>
-
-    <div id="products" class="products">
-      <div class="empty">در حال دریافت اطلاعات قطعات...</div>
-    </div>
-  </section>
-
-  <section id="about" class="about">
-    <div class="eyebrow">ABOUT AMR AUTO</div>
-    <h2>درباره AMR AUTO</h2>
-    <p>
-      AMR AUTO با هدف دسترسی راحت‌تر به قطعات خودروهای نیسان،
-      کاتالوگ محصولات خود را به‌صورت آنلاین ارائه می‌کند.
-      برای اطلاع از قیمت و موجودی نهایی، با فروشگاه تماس بگیرید.
-    </p>
-  </section>
+ <section class="cta">
+  <h2>آماده‌ای قطعه موردنظرت رو پیدا کنی؟</h2>
+  <p>وارد کاتالوگ شو و خودروی خودت رو انتخاب کن.</p>
+  <a class="btn primary" href="catalog.html">مشاهده کاتالوگ قطعات</a>
+ </section>
 </div>
 </main>
 
-<footer id="contact">
-  <div class="container">
-    <div class="logo">AMR <span>AUTO</span></div>
-    <p>برای استعلام قیمت و موجودی قطعات با ما در ارتباط باش.</p>
-    <div class="footer-links">
-      <a href="tel:09121028849">تماس با فروشگاه</a>
-      <a href="https://wa.me/989912010713">واتساپ</a>
-      <a href="sms:09912010713">ارسال پیامک</a>
-    </div>
-    <small>© AMR AUTO - تمامی حقوق محفوظ است.</small>
-  </div>
+<footer>
+ <div class="container footer-inner">
+  <div class="brand">AMR <span>AUTO</span></div>
+  <div>تماس: <a href="tel:09121028849">09121028849</a></div>
+  <div>© AMR AUTO</div>
+ </div>
 </footer>
-
-<script>
-const $ = id => document.getElementById(id);
-let allProducts = [];
-
-const faNumber = n => Number(n).toLocaleString("fa-IR");
-
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[char]);
-}
-
-async function loadProducts() {
-  try {
-    const response = await fetch("./products.json");
-    if (!response.ok) throw new Error("فایل محصولات پیدا نشد");
-    const data = await response.json();
-    allProducts = Array.isArray(data) ? data : (data.products || []);
-    updateStats();
-    renderProducts();
-  } catch (error) {
-    $("products").innerHTML =
-      '<div class="empty">بارگذاری محصولات انجام نشد. فایل products.json را بررسی کن.</div>';
-    $("resultCount").textContent = "خطا در دریافت اطلاعات";
-  }
-}
-
-function updateStats() {
-  const available = allProducts.filter(p => p.available === true).length;
-  $("totalCount").textContent = faNumber(allProducts.length);
-  $("availableCount").textContent = faNumber(available);
-  $("unavailableCount").textContent = faNumber(allProducts.length - available);
-}
-
-function renderProducts() {
-  const car = $("carFilter").value;
-  const search = $("searchInput").value.trim().toLowerCase();
-  const category = $("categoryFilter").value;
-  const stock = $("stockFilter").value;
-
-  let filtered = allProducts.filter(p => {
-    const text = [p.name, p.brand, p.description, p.car].join(" ").toLowerCase();
-    return (car === "همه" || p.car === car) &&
-      (category === "همه" || (p.category || "").includes(category)) &&
-      (!search || text.includes(search)) &&
-      (stock === "همه" ||
-       (stock === "موجود" && p.available === true) ||
-       (stock === "ناموجود" && p.available !== true));
-  });
-
-  filtered.sort((a,b) => Number(b.available === true) - Number(a.available === true));
-
-  $("resultCount").textContent =
-    faNumber(filtered.length) + " محصول پیدا شد";
-
-  if (!filtered.length) {
-    $("products").innerHTML =
-      '<div class="empty">قطعه‌ای با این مشخصات پیدا نشد.</div>';
-    return;
-  }
-
-  $("products").innerHTML = filtered.map(p => {
-    const image = p.image
-      ? `<img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy">`
-      : "⚙️";
-    const status = p.available === true
-      ? '<span class="status available">● موجود</span>'
-      : '<span class="status unavailable">● فعلاً ناموجود</span>';
-    const message = encodeURIComponent(
-      `سلام، درباره قطعه ${p.name} برای خودروی ${p.car} استعلام می‌خواستم.`
-    );
-
-    return `
-      <article class="product">
-        <div class="product-image">${image}</div>
-        <h3>${safe(p.name)}</h3>
-        <div class="meta">
-          ${safe(p.car || "")} · ${safe(p.brand || "برند نامشخص")}
-          <br>${safe(p.category || "")}
-        </div>
-        ${status}
-        <div class="product-bottom">
-          <a class="inquiry" href="https://wa.me/989912010713?text=${message}">
-            استعلام قیمت و موجودی
-          </a>
-        </div>
-      </article>`;
-  }).join("");
-}
-
-["carFilter","searchInput","categoryFilter","stockFilter"].forEach(id => {
-  $(id).addEventListener(id === "searchInput" ? "input" : "change", renderProducts);
-});
-
-loadProducts();
-</script>
 </body>
 </html>
