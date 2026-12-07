@@ -2,885 +2,363 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>کاتالوگ قطعات | AMR AUTO</title>
-  <meta name="theme-color" content="#080b12">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #080b12;
-      --panel: #111722;
-      --panel2: #151e2c;
-      --blue: #168cff;
-      --blue2: #0067d9;
-      --text: #f4f7fc;
-      --muted: #9aa8bb;
-      --border: rgba(255,255,255,.09);
-      --green: #19c783;
-      --red: #ff5555;
-    }
-
-    body {
-      font-family: Vazirmatn, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1150px, 92%);
-      margin: auto;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(8,11,18,.95);
-      padding: 19px 0;
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .logo span {
-      color: var(--blue);
-    }
-
-    .home-link {
-      color: var(--muted);
-      font-size: 13px;
-      border: 1px solid var(--border);
-      padding: 9px 15px;
-      border-radius: 10px;
-    }
-
-    .hero {
-      padding: 45px 0 25px;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(25px, 5vw, 39px);
-      font-weight: 900;
-    }
-
-    .hero h1 span {
-      color: var(--blue);
-    }
-
-    .hero p {
-      color: var(--muted);
-      margin-top: 10px;
-      font-size: 14px;
-    }
-
-    .section-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 17px;
-    }
-
-    .vehicles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    .vehicle {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 18px 10px;
-      color: var(--text);
-      cursor: pointer;
-      transition: .2s;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .vehicle:hover,
-    .vehicle.active {
-      border-color: var(--blue);
-      background: rgba(22,140,255,.12);
-      color: #58adff;
-      transform: translateY(-2px);
-    }
-
-    #catalogSection {
-      display: none;
-      padding-bottom: 50px;
-    }
-
-    .selected-car {
-      color: var(--blue);
-      font-weight: 800;
-      margin-bottom: 18px;
-      font-size: 17px;
-    }
-
-    .filters {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 11px;
-      margin-bottom: 22px;
-    }
-
-    .field {
-      width: 100%;
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px;
-      outline: none;
-      font-size: 13px;
-    }
-
-    .field:focus {
-      border-color: var(--blue);
-    }
-
-    select option {
-      background: var(--panel);
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 17px;
-    }
-
-    .product {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      overflow: hidden;
-      transition: .2s;
-    }
-
-    .product:hover {
-      transform: translateY(-4px);
-      border-color: rgba(22,140,255,.65);
-    }
-
-    .product-image {
-      width: 100%;
-      height: 175px;
-      object-fit: contain;
-      background: #fff;
-      padding: 10px;
-      display: block;
-    }
-
-    .product-info {
-      padding: 15px;
-    }
-
-    .product-info h3 {
-      font-size: 15px;
-      margin-bottom: 9px;
-    }
-
-    .product-meta {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-
-    .stock {
-      display: inline-block;
-      font-size: 11px;
-      border-radius: 20px;
-      padding: 5px 10px;
-      margin-bottom: 12px;
-    }
-
-    .available {
-      color: var(--green);
-      background: rgba(25,199,131,.12);
-    }
-
-    .unavailable {
-      color: var(--red);
-      background: rgba(255,85,85,.12);
-    }
-
-    .details-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      border: none;
-      background: var(--blue);
-      color: white;
-      border-radius: 9px;
-      padding: 11px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .details-btn:hover {
-      background: var(--blue2);
-    }
-
-    .empty {
-      color: var(--muted);
-      text-align: center;
-      padding: 40px 10px;
-      grid-column: 1 / -1;
-    }
-
-    #productDetail {
-      display: none;
-      padding: 25px 0 55px;
-    }
-
-    .back-btn {
-      background: var(--panel2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 17px;
-      border-radius: 9px;
-      cursor: pointer;
-      margin-bottom: 20px;
-    }
-
-    .detail-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 28px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .detail-image {
-      width: 100%;
-      height: 340px;
-      object-fit: contain;
-      background: white;
-      border-radius: 12px;
-    }
-
-    .detail-info h2 {
-      font-size: 24px;
-      margin: 8px 0 17px;
-    }
-
-    .detail-info p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-      margin-bottom: 9px;
-    }
-
-    .detail-info strong {
-      color: var(--text);
-    }
-
-    .description {
-      margin-top: 15px;
-      padding: 13px;
-      background: var(--panel2);
-      border-radius: 10px;
-      line-height: 2;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .order-box {
-      margin-top: 22px;
-      padding: 20px;
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-    }
-
-    .order-box h3 {
-      font-size: 17px;
-      margin-bottom: 7px;
-    }
-
-    .order-box .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .order-form {
-      display: grid;
-      gap: 12px;
-    }
-
-    .order-form label {
-      font-size: 12px;
-      color: #c5d0df;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .order-form textarea {
-      min-height: 85px;
-      resize: vertical;
-    }
-
-    .submit-order {
-      border: none;
-      background: #18a96f;
-      color: white;
-      padding: 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 14px;
-      margin-top: 5px;
-    }
-
-    .submit-order:hover {
-      background: #128957;
-    }
-
-    .unavailable-message {
-      margin-top: 20px;
-      background: rgba(255,85,85,.1);
-      color: #ff7777;
-      padding: 16px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 25px 10px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    footer strong {
-      color: var(--blue);
-    }
-
-    @media(max-width:700px) {
-      .filters {
-        grid-template-columns: 1fr;
-      }
-
-      .detail-card {
-        grid-template-columns: 1fr;
-        padding: 14px;
-      }
-
-      .detail-image {
-        height: 250px;
-      }
-
-      .detail-info h2 {
-        font-size: 21px;
-      }
-
-      .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .product-image {
-        height: 135px;
-      }
-
-      .product-info {
-        padding: 11px;
-      }
-
-      .product-info h3 {
-        font-size: 13px;
-      }
-
-      .logo {
-        font-size: 21px;
-      }
-    }
-
-    @media(max-width:360px) {
-      .products {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کاتالوگ قطعات | AMR AUTO</title>
+<meta name="theme-color" content="#080b12">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080b12;--panel:#111722;--panel2:#151e2c;--blue:#168cff;--text:#f4f7fc;--muted:#9aa8bb;--border:rgba(255,255,255,.09);--green:#19c783;--red:#e32636}
+body{font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+.container{width:min(1150px,92%);margin:auto}
+header{border-bottom:1px solid var(--border);background:#080b12;padding:19px 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.home-link{color:var(--muted);font-size:13px;border:1px solid var(--border);padding:9px 15px;border-radius:10px}
+.hero{padding:45px 0 25px;text-align:center}
+.hero h1{font-size:clamp(25px,5vw,39px);font-weight:900}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);margin-top:10px;font-size:14px}
+.section-title{font-size:19px;font-weight:800;margin-bottom:17px}
+.vehicles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-bottom:30px}
+.vehicle{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px 10px;color:var(--text);cursor:pointer;font-size:15px;font-weight:700;transition:.2s}
+.vehicle:hover,.vehicle.active{border-color:var(--blue);background:rgba(22,140,255,.12);color:#58adff;transform:translateY(-2px)}
+#catalogSection,#productDetail{display:none}
+#catalogSection{padding-bottom:50px}
+.selected-car{color:var(--blue);font-weight:800;margin-bottom:18px;font-size:17px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:11px;margin-bottom:22px}
+.field{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:13px;outline:none;font-size:13px}
+.field:focus{border-color:var(--blue)}
+select option{background:var(--panel)}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px}
+.product{background:linear-gradient(145deg,#151515,#0b0b0b);border:1px solid rgba(255,255,255,.1);border-radius:17px;overflow:hidden;transition:.25s}
+.product:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 10px 30px rgba(227,38,54,.12)}
+.product-image{width:100%;height:190px;object-fit:contain;background:#fff;padding:12px;display:block}
+.product-info{padding:16px}
+.product-info h3{font-size:15px;font-weight:800;margin-bottom:9px}
+.product-meta{color:var(--muted);font-size:12px;line-height:2}
+.product-description{color:#aab0ba;font-size:12px;line-height:1.9;min-height:44px;margin:8px 0}
+.stock{display:inline-block;font-size:11px;border-radius:20px;padding:5px 10px;margin-bottom:12px}
+.available{color:var(--green);background:rgba(25,199,131,.12)}
+.unavailable{color:#ff7777;background:rgba(255,85,85,.12)}
+.details-btn{display:block;width:100%;text-align:center;border:none;background:var(--red);color:white;border-radius:9px;padding:11px;cursor:pointer;font-size:13px;font-weight:700}
+.details-btn:hover{background:#b91c2a}
+.empty{color:var(--muted);text-align:center;padding:40px 10px;grid-column:1/-1}
+#productDetail{padding:25px 0 55px}
+.back-btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:10px 17px;border-radius:9px;cursor:pointer;margin-bottom:20px}
+.detail-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px}
+.detail-image{width:100%;height:340px;object-fit:contain;background:white;border-radius:12px}
+.detail-info h2{font-size:24px;margin:8px 0 17px}
+.detail-info p{color:var(--muted);font-size:14px;line-height:2;margin-bottom:9px}
+.detail-info strong{color:var(--text)}
+.description{margin-top:15px;padding:13px;background:var(--panel2);border-radius:10px;line-height:2;font-size:13px;color:var(--muted)}
+.order-box{margin-top:22px;padding:20px;background:var(--panel2);border:1px solid var(--border);border-radius:13px}
+.order-box h3{font-size:17px;margin-bottom:7px}
+.order-box .hint{font-size:12px;color:var(--muted);margin-bottom:16px}
+.order-form{display:grid;gap:12px}
+.order-form label{font-size:12px;color:#c5d0df;display:block;margin-bottom:6px}
+.order-form textarea{min-height:85px;resize:vertical}
+.submit-order{border:none;background:#18a96f;color:white;padding:14px;border-radius:10px;cursor:pointer;font-weight:800;font-size:14px;margin-top:5px}
+.submit-order:hover{background:#128957}
+.unavailable-message{margin-top:20px;background:rgba(255,85,85,.1);color:#ff7777;padding:16px;border-radius:10px;font-size:14px}
+footer{border-top:1px solid var(--border);text-align:center;padding:25px 10px;color:var(--muted);font-size:12px}
+footer strong{color:var(--blue)}
+@media(max-width:700px){
+.filters{grid-template-columns:1fr}
+.detail-card{grid-template-columns:1fr;padding:14px}
+.detail-image{height:250px}
+.detail-info h2{font-size:21px}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-image{height:135px}
+.product-info{padding:11px}
+.product-info h3{font-size:13px}
+.logo{font-size:21px}
+}
+@media(max-width:360px){.products{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
-
 <header>
-  <div class="container header-inner">
-    <div class="logo">AMR <span>AUTO</span></div>
-    <a class="home-link" href="index.html">بازگشت به صفحه اصلی</a>
-  </div>
+<div class="container header-inner">
+<div class="logo">AMR <span>AUTO</span></div>
+<a class="home-link" href="index.html">بازگشت به صفحه اصلی</a>
+</div>
 </header>
 
 <main class="container">
+<section class="hero">
+<h1>کاتالوگ قطعات <span>AMR AUTO</span></h1>
+<p>خودروی خود را انتخاب کنید و قطعه موردنظرتان را پیدا کنید.</p>
+</section>
 
-  <section class="hero">
-    <h1>کاتالوگ قطعات <span>AMR AUTO</span></h1>
-    <p>خودروی خود را انتخاب کنید و قطعه موردنظرتان را پیدا کنید.</p>
-  </section>
+<section id="vehicleSection">
+<h2 class="section-title">انتخاب خودرو</h2>
+<div class="vehicles" id="vehicleList">
+<button class="vehicle" data-car="ماکسیما">ماکسیما</button>
+<button class="vehicle" data-car="مورانو">مورانو</button>
+<button class="vehicle" data-car="تیانا">تیانا</button>
+<button class="vehicle" data-car="قشقایی">قشقایی</button>
+<button class="vehicle" data-car="ایکس تریل">ایکس تریل</button>
+<button class="vehicle" data-car="جوک">جوک</button>
+</div>
+</section>
 
-  <section id="vehicleSection">
-    <h2 class="section-title">انتخاب خودرو</h2>
+<section id="catalogSection">
+<div class="selected-car" id="selectedCar"></div>
+<div class="filters">
+<input class="field" id="searchInput" type="search" placeholder="جستجوی نام قطعه یا برند...">
+<select class="field" id="categoryFilter">
+<option value="">همه دسته‌بندی‌ها</option>
+<option value="ترمز">ترمز</option>
+<option value="فیلتر">فیلتر</option>
+<option value="موتور">موتور</option>
+<option value="جلوبندی">جلوبندی</option>
+<option value="سوخت">سوخت</option>
+<option value="خنک">خنک‌کننده</option>
+<option value="برقی">برقی</option>
+<option value="گیربکس">گیربکس</option>
+<option value="بدنه">بدنه</option>
+</select>
+<select class="field" id="stockFilter">
+<option value="all">همه قطعات</option>
+<option value="available">فقط موجود</option>
+<option value="unavailable">فقط ناموجود</option>
+</select>
+</div>
+<div class="products" id="productsList"></div>
+</section>
 
-    <div class="vehicles" id="vehicleList">
-      <button class="vehicle" data-car="ماکسیما">ماکسیما</button>
-      <button class="vehicle" data-car="مورانو">مورانو</button>
-      <button class="vehicle" data-car="تیانا">تیانا</button>
-      <button class="vehicle" data-car="قشقایی">قشقایی</button>
-      <button class="vehicle" data-car="ایکس تریل">ایکس تریل</button>
-      <button class="vehicle" data-car="جوک">جوک</button>
-    </div>
-  </section>
-
-  <section id="catalogSection">
-    <div class="selected-car" id="selectedCar"></div>
-
-    <div class="filters">
-      <input
-        class="field"
-        id="searchInput"
-        type="search"
-        placeholder="جستجوی نام قطعه یا برند..."
-      >
-
-      <select class="field" id="categoryFilter">
-        <option value="">همه دسته‌بندی‌ها</option>
-        <option value="ترمز">ترمز</option>
-        <option value="فیلتر">فیلتر</option>
-        <option value="موتور">موتور</option>
-        <option value="جلوبندی">جلوبندی</option>
-        <option value="سوخت">سوخت</option>
-        <option value="خنک">خنک‌کننده</option>
-        <option value="برقی">برقی</option>
-        <option value="گیربکس">گیربکس</option>
-        <option value="بدنه">بدنه</option>
-      </select>
-
-      <select class="field" id="stockFilter">
-        <option value="all">همه قطعات</option>
-        <option value="available">فقط موجود</option>
-        <option value="unavailable">فقط ناموجود</option>
-      </select>
-    </div>
-
-    <div class="products" id="productsList"></div>
-  </section>
-
-  <section id="productDetail">
-    <button class="back-btn" id="backToCatalog">← بازگشت به کاتالوگ</button>
-    <div id="detailContent"></div>
-  </section>
-
+<section id="productDetail">
+<button class="back-btn" id="backToCatalog">← بازگشت به کاتالوگ</button>
+<div id="detailContent"></div>
+</section>
 </main>
 
 <footer>
-  <strong>AMR AUTO</strong>
-  <p>فروش قطعات خودروهای گروه نیسان ژاپن</p>
-  <p>تماس: 09121028849</p>
+<strong>AMR AUTO</strong>
+<p>فروش قطعات خودروهای گروه نیسان ژاپن</p>
+<p>تماس: 09121028849</p>
 </footer>
 
 <script>
-  const PRODUCTS_URL = "./products.json";
-  const WHATSAPP_NUMBER = "989912010713";
-
-  let allProducts = [];
-  let selectedCar = "";
-  let currentProduct = null;
-
-  const vehicleSection = document.getElementById("vehicleSection");
-  const catalogSection = document.getElementById("catalogSection");
-  const productDetail = document.getElementById("productDetail");
-  const productsList = document.getElementById("productsList");
-  const selectedCarText = document.getElementById("selectedCar");
-
-  const searchInput = document.getElementById("searchInput");
-  const categoryFilter = document.getElementById("categoryFilter");
-  const stockFilter = document.getElementById("stockFilter");
-
-  function normalize(value) {
-    return String(value || "")
-      .replace(/ي/g, "ی")
-      .replace(/ك/g, "ک")
-      .replace(/\u200c/g, " ")
-      .trim()
-      .toLowerCase();
-  }
-
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[char]));
-  }
-
-  function isAvailable(product) {
-    return product.available === true ||
-      String(product.available).toLowerCase() === "true";
-  }
-
-  function getProductImage(product) {
-    return product.image || "";
-  }
-
-  async function loadProducts() {
-    productsList.innerHTML = '<div class="empty">در حال دریافت قطعات...</div>';
-
-    try {
-      const response = await fetch(PRODUCTS_URL + "?update=" + Date.now());
-
-      if (!response.ok) {
-        throw new Error("خطا در دریافت محصولات");
-      }
-
-      const data = await response.json();
-
-      allProducts = Array.isArray(data)
-        ? data
-        : (Array.isArray(data.products) ? data.products : []);
-
-      if (!allProducts.length) {
-        productsList.innerHTML =
-          '<div class="empty">هنوز قطعه‌ای ثبت نشده است.</div>';
-      }
-    } catch (error) {
-      productsList.innerHTML =
-        '<div class="empty">دریافت اطلاعات قطعات ناموفق بود. لطفاً صفحه را دوباره بارگذاری کنید.</div>';
-    }
-  }
-
-  function selectVehicle(car) {
-    selectedCar = car;
-
-    document.querySelectorAll(".vehicle").forEach(button => {
-      button.classList.toggle(
-        "active",
-        normalize(button.dataset.car) === normalize(car)
-      );
-    });
-
-    selectedCarText.textContent = "قطعات خودروی " + car;
-
-    vehicleSection.style.display = "none";
-    catalogSection.style.display = "block";
-    productDetail.style.display = "none";
-
-    searchInput.value = "";
-    categoryFilter.value = "";
-    stockFilter.value = "all";
-
-    renderProducts();
-  }
-
-  function renderProducts() {
-    const search = normalize(searchInput.value);
-    const category = normalize(categoryFilter.value);
-    const stock = stockFilter.value;
-
-    let filtered = allProducts.filter(product => {
-      const sameCar = normalize(product.car) === normalize(selectedCar);
-
-      const searchText = normalize(
-        (product.name || "") + " " +
-        (product.brand || "") + " " +
-        (product.category || "")
-      );
-
-      const matchesSearch = !search || searchText.includes(search);
-      const matchesCategory =
-        !category || normalize(product.category) === category;
-
-      const available = isAvailable(product);
-
-      const matchesStock =
-        stock === "all" ||
-        (stock === "available" && available) ||
-        (stock === "unavailable" && !available);
-
-      return sameCar && matchesSearch &&
-        matchesCategory && matchesStock;
-    });
-
-    filtered.sort((a, b) =>
-      Number(isAvailable(b)) - Number(isAvailable(a))
-    );
-
-    if (!filtered.length) {
-      productsList.innerHTML =
-        '<div class="empty">قطعه‌ای با این مشخصات پیدا نشد.</div>';
-      return;
-    }
-
-    productsList.innerHTML = filtered.map(product => {
-      const available = isAvailable(product);
-      const image = getProductImage(product);
-
-      return `
-        <article class="product">
-          <img
-            class="product-image"
-            src="${escapeHTML(image || "https://placehold.co/600x400/eeeeee/333333?text=AMR+AUTO")}"
-            alt="${escapeHTML(product.name)}"
-            loading="lazy"
-            onerror="this.src='https://placehold.co/600x400/eeeeee/333333?text=AMR+AUTO'"
-          >
-
-          <div class="product-info">
-            <h3>${escapeHTML(product.name || "قطعه بدون نام")}</h3>
-
-            <div class="product-meta">
-              ${escapeHTML(product.brand || "برند ثبت نشده")}
-              ${product.category ? " | " + escapeHTML(product.category) : ""}
-            </div>
-
-            <span class="stock ${available ? "available" : "unavailable"}">
-              ${available ? "موجود" : "ناموجود"}
-            </span>
-
-            <button
-              class="details-btn"
-              data-product-id="${escapeHTML(product.id)}"
-              type="button"
-            >
-              مشاهده جزئیات
-            </button>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    productsList.querySelectorAll(".details-btn").forEach(button => {
-      button.addEventListener("click", () => {
-        const product = allProducts.find(item =>
-          String(item.id) === button.dataset.productId
-        );
-
-        if (product) openProductDetail(product);
-      });
-    });
-  }
-
-  function openProductDetail(product) {
-    currentProduct = product;
-
-    catalogSection.style.display = "none";
-    productDetail.style.display = "block";
-
-    const available = isAvailable(product);
-    const image = getProductImage(product);
-
-    document.getElementById("detailContent").innerHTML = `
-      <div class="detail-card">
-
-        <div>
-          <img
-            class="detail-image"
-            src="${escapeHTML(image || "https://placehold.co/600x400/eeeeee/333333?text=AMR+AUTO")}"
-            alt="${escapeHTML(product.name)}"
-            onerror="this.src='https://placehold.co/600x400/eeeeee/333333?text=AMR+AUTO'"
-          >
-        </div>
-
-        <div class="detail-info">
-          <span class="stock ${available ? "available" : "unavailable"}">
-            ${available ? "موجود در انبار" : "فعلاً ناموجود"}
-          </span>
-
-          <h2>${escapeHTML(product.name || "")}</h2>
-
-          <p><strong>خودرو:</strong> ${escapeHTML(product.car || "-")}</p>
-          <p><strong>برند:</strong> ${escapeHTML(product.brand || "ثبت نشده")}</p>
-          <p><strong>دسته‌بندی:</strong> ${escapeHTML(product.category || "-")}</p>
-          <p><strong>کد قطعه:</strong> ${escapeHTML(product.id ?? "-")}</p>
-
-          ${product.price ? `
-            <p><strong>قیمت:</strong> ${escapeHTML(product.price)}</p>
-          ` : ""}
-
-          ${product.description ? `
-            <div class="description">
-              ${escapeHTML(product.description)}
-            </div>
-          ` : ""}
-
-          ${
-            available
-            ? `
-              <div class="order-box">
-                <h3>ثبت سفارش در واتساپ</h3>
-                <p class="hint">
-                  اطلاعات خود را وارد کنید تا سفارش شما در واتساپ آماده شود.
-                </p>
-
-                <form class="order-form" id="orderForm">
-
-                  <div>
-                    <label for="customerName">نام و نام خانوادگی</label>
-                    <input
-                      class="field"
-                      id="customerName"
-                      name="customerName"
-                      type="text"
-                      maxlength="80"
-                      placeholder="نام شما"
-                      required
-                    >
-                  </div>
-
-                  <div>
-                    <label for="customerPhone">شماره تماس</label>
-                    <input
-                      class="field"
-                      id="customerPhone"
-                      name="customerPhone"
-                      type="tel"
-                      inputmode="tel"
-                      maxlength="15"
-                      placeholder="مثلاً 09123456789"
-                      required
-                    >
-                  </div>
-
-                  <div>
-                    <label for="quantity">تعداد موردنیاز</label>
-                    <input
-                      class="field"
-                      id="quantity"
-                      name="quantity"
-                      type="number"
-                      min="1"
-                      max="999"
-                      value="1"
-                      required
-                    >
-                  </div>
-
-                  <div>
-                    <label for="customerNote">توضیحات (اختیاری)</label>
-                    <textarea
-                      class="field"
-                      id="customerNote"
-                      name="customerNote"
-                      maxlength="500"
-                      placeholder="اگر توضیحی دارید بنویسید..."
-                    ></textarea>
-                  </div>
-
-                  <button class="submit-order" type="submit">
-                    ارسال سفارش در واتساپ
-                  </button>
-
-                </form>
-              </div>
-            `
-            : `
-              <div class="unavailable-message">
-                این قطعه فعلاً ناموجود است.
-                برای اطلاع از موجودی مجدد می‌توانید با فروشگاه تماس بگیرید.
-              </div>
-            `
-          }
-        </div>
-      </div>
-    `;
-
-    const orderForm = document.getElementById("orderForm");
-
-    if (orderForm) {
-      orderForm.addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        const name = document.getElementById("customerName").value.trim();
-        const phone = document.getElementById("customerPhone").value.trim();
-        const quantity = Number(document.getElementById("quantity").value);
-        const note = document.getElementById("customerNote").value.trim();
-
-        if (!name || !phone || !quantity || quantity < 1 || quantity > 999) {
-          alert("لطفاً اطلاعات سفارش را به‌درستی تکمیل کنید.");
-          return;
-        }
-
-        const message = [
-          "سلام، برای ثبت سفارش از AMR AUTO پیام می‌دهم.",
-          "",
-          "نام مشتری: " + name,
-          "شماره تماس: " + phone,
-          "",
-          "نام قطعه: " + (product.name || "-"),
-          "خودرو: " + (product.car || "-"),
-          "برند: " + (product.brand || "-"),
-          "کد قطعه: " + (product.id ?? "-"),
-          "تعداد: " + quantity,
-          "",
-          "توضیحات: " + (note || "ندارد"),
-          "",
-          "لطفاً قیمت و شرایط ارسال را اعلام کنید."
-        ].join("\n");
-
-        const whatsappURL =
-          "https://wa.me/" + WHATSAPP_NUMBER +
-          "?text=" + encodeURIComponent(message);
-
-        window.open(whatsappURL, "_blank");
-      });
-    }
-  }
-
-  document.querySelectorAll(".vehicle").forEach(button => {
-    button.addEventListener("click", () => {
-      selectVehicle(button.dataset.car);
-    });
-  });
-
-  searchInput.addEventListener("input", renderProducts);
-  categoryFilter.addEventListener("change", renderProducts);
-  stockFilter.addEventListener("change", renderProducts);
-
-  document.getElementById("backToCatalog").addEventListener("click", () => {
-    productDetail.style.display = "none";
-    catalogSection.style.display = "block";
-  });
-
-  loadProducts();
+const PRODUCTS_URL="./products.json";
+const WHATSAPP_NUMBER="989912010713";
+
+let allProducts=[];
+let selectedCar="";
+let currentProduct=null;
+
+const vehicleSection=document.getElementById("vehicleSection");
+const catalogSection=document.getElementById("catalogSection");
+const productDetail=document.getElementById("productDetail");
+const productsList=document.getElementById("productsList");
+const selectedCarText=document.getElementById("selectedCar");
+const searchInput=document.getElementById("searchInput");
+const categoryFilter=document.getElementById("categoryFilter");
+const stockFilter=document.getElementById("stockFilter");
+
+function normalize(value){
+return String(value||"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").trim().toLowerCase();
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
+}
+
+function isAvailable(product){
+return product.available===true||String(product.available).toLowerCase()==="true";
+}
+
+function getProductImage(product){
+return product.image||"";
+}
+
+async function loadProducts(){
+productsList.innerHTML='<div class="empty">در حال دریافت قطعات...</div>';
+try{
+const response=await fetch(PRODUCTS_URL+"?update="+Date.now());
+if(!response.ok)throw new Error("خطا در دریافت محصولات");
+const data=await response.json();
+allProducts=Array.isArray(data)?data:(Array.isArray(data.products)?data.products:[]);
+if(!allProducts.length){
+productsList.innerHTML='<div class="empty">هنوز قطعه‌ای ثبت نشده است.</div>';
+}
+}catch(error){
+productsList.innerHTML='<div class="empty">دریافت اطلاعات قطعات ناموفق بود. لطفاً صفحه را دوباره بارگذاری کنید.</div>';
+}
+}
+
+function selectVehicle(car){
+selectedCar=car;
+document.querySelectorAll(".vehicle").forEach(button=>{
+button.classList.toggle("active",normalize(button.dataset.car)===normalize(car));
+});
+selectedCarText.textContent="قطعات خودروی "+car;
+vehicleSection.style.display="none";
+catalogSection.style.display="block";
+productDetail.style.display="none";
+searchInput.value="";
+categoryFilter.value="";
+stockFilter.value="all";
+renderProducts();
+}
+
+function renderProducts(){
+const search=normalize(searchInput.value);
+const category=normalize(categoryFilter.value);
+const stock=stockFilter.value;
+
+let filtered=allProducts.filter(product=>{
+const sameCar=normalize(product.car)===normalize(selectedCar);
+const searchText=normalize((product.name||"")+" "+(product.brand||"")+" "+(product.category||""));
+const matchesSearch=!search||searchText.includes(search);
+const matchesCategory=!category||normalize(product.category)===category;
+const available=isAvailable(product);
+const matchesStock=stock==="all"||(stock==="available"&&available)||(stock==="unavailable"&&!available);
+return sameCar&&matchesSearch&&matchesCategory&&matchesStock;
+});
+
+filtered.sort((a,b)=>Number(isAvailable(b))-Number(isAvailable(a)));
+
+if(!filtered.length){
+productsList.innerHTML='<div class="empty">قطعه‌ای با این مشخصات پیدا نشد.</div>';
+return;
+}
+
+productsList.innerHTML=filtered.map(product=>{
+const available=isAvailable(product);
+const image=getProductImage(product);
+return `
+<article class="product">
+<img class="product-image" src="${escapeHTML(image||"https://placehold.co/600x400/eeeeee/333333?text=AMR+AUTO")}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='https://placehold.co/600x400/eeeeee/333333?text=AMR+AUTO'">
+<div class="product-info">
+<h3>${escapeHTML(product.name||"قطعه بدون نام")}</h3>
+<div class="product-meta">برند: ${escapeHTML(product.brand||"ثبت نشده")}</div>
+<div class="product-description">${escapeHTML(product.description||"برای مشاهده مشخصات و ثبت سفارش وارد جزئیات محصول شوید.")}</div>
+<span class="stock ${available?"available":"unavailable"}">${available?"موجود":"ناموجود"}</span>
+<button class="details-btn" data-product-id="${escapeHTML(product.id)}" type="button">مشاهده و ثبت سفارش</button>
+</div>
+</article>`;
+}).join("");
+
+productsList.querySelectorAll(".details-btn").forEach(button=>{
+button.addEventListener("click",()=>{
+const product=allProducts.find(item=>String(item.id)===button.dataset.productId);
+if(product)openProductDetail(product);
+});
+});
+}
+
+function openProductDetail(product){
+currentProduct=product;
+catalogSection.style.display="none";
+productDetail.style.display="block";
+
+const available=isAvailable(product);
+const image=getProductImage(product);
+
+document.getElementById("detailContent").innerHTML=`
+<div class="detail-card">
+<div>
+<img class="detail-image" src="${escapeHTML(image||"https://placehold.co/600x400/eeeeee/333333?text=AMR+AUTO")}" alt="${escapeHTML(product.name)}" onerror="this.src='https://placehold.co/600x400/eeeeee/333333?text=AMR+AUTO'">
+</div>
+<div class="detail-info">
+<span class="stock ${available?"available":"unavailable"}">${available?"موجود در انبار":"فعلاً ناموجود"}</span>
+<h2>${escapeHTML(product.name||"")}</h2>
+<p><strong>خودرو:</strong> ${escapeHTML(product.car||"-")}</p>
+<p><strong>برند:</strong> ${escapeHTML(product.brand||"ثبت نشده")}</p>
+<p><strong>دسته‌بندی:</strong> ${escapeHTML(product.category||"-")}</p>
+<p><strong>کد قطعه:</strong> ${escapeHTML(product.id??"-")}</p>
+${product.price?`<p><strong>قیمت:</strong> ${escapeHTML(product.price)}</p>`:""}
+${product.description?`<div class="description">${escapeHTML(product.description)}</div>`:""}
+${available?`
+<div class="order-box">
+<h3>ثبت سفارش در واتساپ</h3>
+<p class="hint">اطلاعات خود را وارد کنید تا سفارش شما در واتساپ آماده شود.</p>
+<form class="order-form" id="orderForm">
+<div>
+<label for="customerName">نام و نام خانوادگی</label>
+<input class="field" id="customerName" type="text" maxlength="80" placeholder="نام شما" required>
+</div>
+<div>
+<label for="customerPhone">شماره تماس</label>
+<input class="field" id="customerPhone" type="tel" inputmode="tel" maxlength="15" placeholder="مثلاً 09123456789" required>
+</div>
+<div>
+<label for="quantity">تعداد موردنیاز</label>
+<input class="field" id="quantity" type="number" min="1" max="999" value="1" required>
+</div>
+<div>
+<label for="customerNote">توضیحات (اختیاری)</label>
+<textarea class="field" id="customerNote" maxlength="500" placeholder="اگر توضیحی دارید بنویسید..."></textarea>
+</div>
+<button class="submit-order" type="submit">ارسال سفارش در واتساپ</button>
+</form>
+</div>
+`:`<div class="unavailable-message">این قطعه فعلاً ناموجود است. برای اطلاع از موجودی مجدد می‌توانید با فروشگاه تماس بگیرید.</div>`}
+</div>
+</div>`;
+
+const orderForm=document.getElementById("orderForm");
+if(orderForm){
+orderForm.addEventListener("submit",function(event){
+event.preventDefault();
+
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const quantity=Number(document.getElementById("quantity").value);
+const note=document.getElementById("customerNote").value.trim();
+
+if(!name||!phone||!quantity||quantity<1||quantity>999){
+alert("لطفاً اطلاعات سفارش را به‌درستی تکمیل کنید.");
+return;
+}
+
+const message=[
+"سلام، برای ثبت سفارش از AMR AUTO پیام می‌دهم.",
+"",
+"نام مشتری: "+name,
+"شماره تماس: "+phone,
+"",
+"نام قطعه: "+(product.name||"-"),
+"خودرو: "+(product.car||"-"),
+"برند: "+(product.brand||"-"),
+"کد قطعه: "+(product.id??"-"),
+"تعداد: "+quantity,
+"",
+"توضیحات: "+(note||"ندارد"),
+"",
+"لطفاً قیمت و شرایط ارسال را اعلام کنید."
+].join("\n");
+
+const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+window.open(whatsappURL,"_blank");
+});
+}
+}
+
+document.querySelectorAll(".vehicle").forEach(button=>{
+button.addEventListener("click",()=>selectVehicle(button.dataset.car));
+});
+
+searchInput.addEventListener("input",renderProducts);
+categoryFilter.addEventListener("change",renderProducts);
+stockFilter.addEventListener("change",renderProducts);
+
+document.getElementById("backToCatalog").addEventListener("click",()=>{
+productDetail.style.display="none";
+catalogSection.style.display="block";
+});
+
+loadProducts();
 </script>
-
 </body>
 </html>
