@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080D19">
 <meta name="description" content="AMR AUTO؛ کاتالوگ تخصصی قطعات خودروهای نیسان">
+<link rel="manifest" href="./manifest.json">
 <title>AMR AUTO | قطعات تخصصی نیسان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,5 +123,20 @@ footer{border-top:1px solid #1c2a40;padding:27px 0;color:var(--muted);font-size:
   <div>© AMR AUTO</div>
  </div>
 </footer>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function () {
+        console.log("AMR AUTO: Service Worker فعال شد");
+      })
+      .catch(function (error) {
+        console.error("Service Worker error:", error);
+      });
+  });
+}
+</script>
+
 </body>
 </html>
