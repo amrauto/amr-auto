@@ -4,22 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#080D19">
 <meta name="description" content="کاتالوگ تخصصی قطعات خودروهای نیسان در AMR AUTO">
 <title>کاتالوگ قطعات | AMR AUTO</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#090909;
-  --panel:#141414;
-  --panel2:#1b1b1b;
-  --red:#e32636;
-  --red2:#ff4655;
-  --text:#f7f7f7;
-  --muted:#999;
+  --bg:#080D19;
+  --panel:#101A2B;
+  --panel2:#152238;
+  --panel3:#1B2B43;
+  --blue:#268BFF;
+  --blue2:#65AEFF;
+  --text:#F7F9FC;
+  --muted:#9BAAC0;
   --border:rgba(255,255,255,.09);
-  --green:#19c783;
+  --green:#19C783;
+  --danger:#FF727C;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -34,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .container{width:min(1200px,92%);margin:auto}
 
 header{
-  background:#080808;
+  background:rgba(8,13,25,.96);
   border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
@@ -49,46 +51,67 @@ header{
   gap:15px;
 }
 .logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--red)}
-.home-link,.outline-btn{
+.logo span{color:var(--blue2)}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-link,.contact-btn{
   border:1px solid var(--border);
-  padding:9px 15px;
+  padding:9px 13px;
   border-radius:10px;
-  color:#ccc;
-  background:#111;
-  font-size:12px;
+  color:#DCE8F8;
+  background:var(--panel);
+  font-size:11px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:.2s;
 }
-.home-link:hover,.outline-btn:hover{border-color:var(--red);color:white}
+.home-link:hover,.contact-btn:hover{
+  border-color:var(--blue);
+  color:white;
+  transform:translateY(-2px);
+}
+.contact-btn.whatsapp{background:#087D57;border-color:#087D57;color:white}
+.contact-btn.sms{background:#176BC2;border-color:#176BC2;color:white}
 
-.hero{
-  text-align:center;
-  padding:48px 0 30px;
-}
+.hero{text-align:center;padding:48px 0 30px}
 .hero .eyebrow{
   display:inline-block;
-  color:var(--red2);
+  color:var(--blue2);
   font-size:11px;
   font-weight:800;
   letter-spacing:2px;
   margin-bottom:12px;
 }
-.hero h1{
-  font-size:clamp(27px,5vw,43px);
-  font-weight:900;
-}
-.hero h1 span{color:var(--red)}
+.hero h1{font-size:clamp(27px,5vw,43px);font-weight:900}
+.hero h1 span{color:var(--blue2)}
 .hero p{
   color:var(--muted);
   font-size:13px;
   margin-top:10px;
   line-height:2;
 }
-
-.section-title{
-  font-size:18px;
-  font-weight:800;
-  margin-bottom:16px;
+.hero-contact{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
 }
+.hero-contact a{
+  min-width:145px;
+  padding:11px 17px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
+}
+.hero-contact a:hover{transform:translateY(-3px)}
+.hero-wa{background:#087D57;color:white}
+.hero-sms{background:#176BC2;color:white}
+
+.section-title{font-size:18px;font-weight:800;margin-bottom:16px}
 .vehicles{
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));
@@ -96,7 +119,7 @@ header{
   margin-bottom:30px;
 }
 .vehicle{
-  background:linear-gradient(145deg,#1c1c1c,#101010);
+  background:linear-gradient(145deg,#17263D,#101A2B);
   border:1px solid var(--border);
   border-radius:14px;
   padding:20px 8px;
@@ -106,8 +129,8 @@ header{
   transition:.2s;
 }
 .vehicle:hover,.vehicle.active{
-  border-color:var(--red);
-  background:rgba(227,38,54,.12);
+  border-color:var(--blue);
+  background:rgba(38,139,255,.13);
   transform:translateY(-3px);
 }
 .vehicle small{
@@ -117,7 +140,7 @@ header{
   font-weight:500;
   margin-top:6px;
 }
-.vehicle.active small{color:#ff8790}
+.vehicle.active small{color:var(--blue2)}
 
 #catalogSection,#productDetail{display:none}
 #catalogSection{padding-bottom:55px}
@@ -129,12 +152,18 @@ header{
   flex-wrap:wrap;
   margin-bottom:18px;
 }
-.selected-car{
-  font-size:19px;
-  font-weight:900;
-}
-.selected-car span{color:var(--red)}
+.selected-car{font-size:19px;font-weight:900}
+.selected-car span{color:var(--blue2)}
 .catalog-actions{display:flex;gap:8px;flex-wrap:wrap}
+.outline-btn{
+  border:1px solid var(--border);
+  padding:9px 15px;
+  border-radius:10px;
+  color:#DCE8F8;
+  background:var(--panel);
+  font-size:12px;
+}
+.outline-btn:hover{border-color:var(--blue);color:white}
 
 .stats{
   display:grid;
@@ -148,15 +177,11 @@ header{
   border-radius:13px;
   padding:14px;
 }
-.stat strong{
-  display:block;
-  font-size:22px;
-  font-weight:900;
-}
+.stat strong{display:block;font-size:22px;font-weight:900}
 .stat span{font-size:11px;color:var(--muted)}
 .stat.total strong{color:white}
 .stat.available-stat strong{color:var(--green)}
-.stat.unavailable-stat strong{color:#ff737d}
+.stat.unavailable-stat strong{color:var(--danger)}
 
 .filters{
   display:grid;
@@ -175,8 +200,9 @@ header{
   font-size:12px;
   min-width:0;
 }
-.field:focus{border-color:var(--red)}
-select option{background:#171717;color:white}
+.field:focus{border-color:var(--blue)}
+.field::placeholder{color:#8191A9}
+select option{background:#101A2B;color:white}
 
 .results-line{
   display:flex;
@@ -195,7 +221,7 @@ select option{background:#171717;color:white}
   gap:15px;
 }
 .product{
-  background:linear-gradient(145deg,#191919,#101010);
+  background:linear-gradient(145deg,#17263D,#101A2B);
   border:1px solid var(--border);
   border-radius:16px;
   overflow:hidden;
@@ -203,12 +229,12 @@ select option{background:#171717;color:white}
 }
 .product:hover{
   transform:translateY(-4px);
-  border-color:rgba(227,38,54,.7);
-  box-shadow:0 12px 30px rgba(227,38,54,.09);
+  border-color:rgba(38,139,255,.7);
+  box-shadow:0 12px 30px rgba(38,139,255,.09);
 }
 .product-visual{
   height:155px;
-  background:radial-gradient(circle at center,#292929,#111);
+  background:radial-gradient(circle at center,#263B59,#101A2B);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -222,13 +248,10 @@ select option{background:#171717;color:white}
   background:#fff;
   padding:10px;
 }
-.product-placeholder{
-  text-align:center;
-  color:#777;
-}
+.product-placeholder{text-align:center;color:#8FA4C0}
 .product-placeholder .symbol{
   font-size:38px;
-  color:var(--red);
+  color:var(--blue2);
   display:block;
   margin-bottom:5px;
 }
@@ -240,13 +263,9 @@ select option{background:#171717;color:white}
   line-height:1.9;
   min-height:50px;
 }
-.product-meta{
-  font-size:11px;
-  color:var(--muted);
-  line-height:2;
-}
+.product-meta{font-size:11px;color:var(--muted);line-height:2}
 .product-description{
-  color:#aaa;
+  color:#AAB8CC;
   font-size:11px;
   line-height:1.9;
   margin:8px 0;
@@ -262,19 +281,19 @@ select option{background:#171717;color:white}
   margin:5px 0 12px;
 }
 .available{color:var(--green);background:rgba(25,199,131,.12)}
-.unavailable{color:#ff7b83;background:rgba(255,75,85,.12)}
+.unavailable{color:var(--danger);background:rgba(255,114,124,.12)}
 .details-btn{
   display:block;
   width:100%;
   border:0;
-  background:var(--red);
+  background:var(--blue);
   color:white;
   border-radius:9px;
   padding:11px;
   font-size:12px;
   font-weight:800;
 }
-.details-btn:hover{background:#b91e2b}
+.details-btn:hover{background:#126DD1}
 
 .empty{
   color:var(--muted);
@@ -297,6 +316,7 @@ select option{background:#171717;color:white}
   margin-bottom:18px;
   font-size:12px;
 }
+.back-btn:hover{border-color:var(--blue)}
 .detail-card{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -308,7 +328,7 @@ select option{background:#171717;color:white}
 }
 .detail-visual{
   min-height:300px;
-  background:#111;
+  background:#101A2B;
   border-radius:13px;
   display:flex;
   align-items:center;
@@ -323,11 +343,7 @@ select option{background:#171717;color:white}
   background:#fff;
 }
 .detail-info h2{font-size:23px;margin:12px 0}
-.detail-info p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:2.2;
-}
+.detail-info p{color:var(--muted);font-size:13px;line-height:2.2}
 .detail-info p strong{color:white}
 .description{
   margin-top:15px;
@@ -336,7 +352,7 @@ select option{background:#171717;color:white}
   border-radius:10px;
   font-size:12px;
   line-height:2;
-  color:#bbb;
+  color:#C2CCDA;
 }
 .order-box{
   margin-top:20px;
@@ -356,39 +372,65 @@ select option{background:#171717;color:white}
 .order-form label{
   display:block;
   font-size:11px;
-  color:#ccc;
+  color:#DCE8F8;
   margin-bottom:6px;
 }
 .order-form textarea{min-height:75px;resize:vertical}
-.submit-order,.whatsapp-inquiry{
+.order-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:5px;
+}
+.send-btn{
   border:0;
-  background:#159b65;
   color:white;
-  padding:13px;
+  padding:13px 9px;
   border-radius:10px;
-  font-size:13px;
+  font-size:12px;
   font-weight:800;
   width:100%;
+  transition:.2s;
 }
-.submit-order:hover,.whatsapp-inquiry:hover{background:#10794f}
+.send-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.send-whatsapp{background:#087D57}
+.send-sms{background:#176BC2}
 .unavailable-message{
   margin-top:18px;
   padding:15px;
   border-radius:10px;
-  background:rgba(255,75,85,.09);
-  color:#ff9ba1;
+  background:rgba(255,114,124,.09);
+  color:#FFADB3;
   font-size:12px;
   line-height:2;
 }
 footer{
   border-top:1px solid var(--border);
-  padding:25px 10px;
+  padding:30px 10px;
   text-align:center;
   color:var(--muted);
   font-size:12px;
   line-height:2.2;
+  background:#080D19;
 }
-footer strong{color:var(--red)}
+footer strong{color:var(--blue2)}
+.footer-contact{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:16px auto;
+}
+.footer-contact a{
+  min-width:145px;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+}
+.footer-wa{background:#087D57;color:white}
+.footer-sms{background:#176BC2;color:white}
+.footer-phone{background:var(--panel2);border:1px solid var(--border);color:white}
 
 @media(max-width:850px){
   .vehicles{grid-template-columns:repeat(3,1fr)}
@@ -397,6 +439,8 @@ footer strong{color:var(--red)}
 @media(max-width:600px){
   .header-inner{min-height:62px}
   .logo{font-size:21px}
+  .header-actions{gap:5px}
+  .home-link,.contact-btn{padding:8px 9px;font-size:10px}
   .hero{padding:35px 0 25px}
   .vehicles{gap:8px}
   .vehicle{padding:15px 5px;font-size:12px}
@@ -414,9 +458,11 @@ footer strong{color:var(--red)}
   .detail-visual{min-height:220px}
   .detail-info h2{font-size:19px}
   .catalog-top{align-items:flex-start}
+  .order-buttons{grid-template-columns:1fr}
 }
 @media(max-width:360px){
   .products{grid-template-columns:1fr}
+  .header-actions .contact-btn{display:none}
 }
 </style>
 </head>
@@ -425,7 +471,11 @@ footer strong{color:var(--red)}
 <header>
   <div class="container header-inner">
     <div class="logo">AMR <span>AUTO</span></div>
-    <a class="home-link" href="index.html">صفحه اصلی</a>
+    <div class="header-actions">
+      <a class="contact-btn whatsapp" href="https://wa.me/989912010713" target="_blank" rel="noopener">واتساپ</a>
+      <a class="contact-btn sms" href="sms:09912010713">پیامک</a>
+      <a class="home-link" href="index.html">صفحه اصلی</a>
+    </div>
   </div>
 </header>
 
@@ -434,6 +484,10 @@ footer strong{color:var(--red)}
     <div class="eyebrow">NISSAN GENUINE PARTS</div>
     <h1>کاتالوگ قطعات <span>AMR AUTO</span></h1>
     <p>خودروی خود را انتخاب کنید و قطعه موردنظرتان را پیدا کنید.</p>
+    <div class="hero-contact">
+      <a class="hero-wa" href="https://wa.me/989912010713" target="_blank" rel="noopener">ارتباط از طریق واتساپ</a>
+      <a class="hero-sms" href="sms:09912010713">ارتباط از طریق پیامک</a>
+    </div>
   </section>
 
   <section id="vehicleSection">
@@ -504,8 +558,15 @@ footer strong{color:var(--red)}
 <footer>
   <strong>AMR AUTO</strong>
   <p>فروش قطعات خودروهای گروه نیسان ژاپن</p>
-  <p>تماس: 09121028849</p>
-  <p>استعلام و سفارش از طریق واتساپ</p>
+  <p>برای ارتباط با فروشگاه یکی از راه‌های زیر را انتخاب کنید:</p>
+
+  <div class="footer-contact">
+    <a class="footer-wa" href="https://wa.me/989912010713" target="_blank" rel="noopener">واتساپ فروشگاه</a>
+    <a class="footer-sms" href="sms:09912010713">پیامک به فروشگاه</a>
+    <a class="footer-phone" href="tel:09121028849">تماس تلفنی: 09121028849</a>
+  </div>
+
+  <p>AMR AUTO | Nissan Parts Catalog</p>
 </footer>
 
 <script>
@@ -513,6 +574,8 @@ footer strong{color:var(--red)}
 
 const PRODUCTS_URL = "./products.json";
 const WHATSAPP_NUMBER = "989912010713";
+const SMS_NUMBER = "09912010713";
+const PHONE_NUMBER = "09121028849";
 
 let allProducts = [];
 let selectedCar = "";
@@ -553,7 +616,7 @@ function isAvailable(product) {
     String(product.available).toLowerCase() === "true";
 }
 
-function productImage(product, detail = false) {
+function productImage(product) {
   const image = String(product.image || "").trim();
 
   if (!image) {
@@ -568,6 +631,45 @@ function productImage(product, detail = false) {
     alt="${escapeHTML(product.name || "قطعه خودرو")}"
     loading="lazy"
     onerror="this.parentElement.innerHTML='<div class=&quot;product-placeholder&quot;><span class=&quot;symbol&quot;>⚙</span><small>AMR AUTO</small></div>'">`;
+}
+
+function makeMessage(product, details = {}) {
+  const available = isAvailable(product);
+
+  return [
+    "سلام، از کاتالوگ AMR AUTO پیام می‌دهم.",
+    "",
+    details.name ? "نام مشتری: " + details.name : "",
+    details.phone ? "شماره تماس مشتری: " + details.phone : "",
+    "",
+    "نام قطعه: " + (product.name || "-"),
+    "خودرو: " + (product.car || "-"),
+    "برند: " + (product.brand || "-"),
+    "دسته‌بندی: " + (product.category || "-"),
+    "شناسه محصول: " + (product.id ?? "-"),
+    "وضعیت ثبت‌شده: " + (available ? "موجود" : "ناموجود"),
+    details.quantity ? "تعداد درخواستی: " + details.quantity : "",
+    "",
+    "توضیحات: " + (details.note || "ندارد"),
+    "",
+    available
+      ? "لطفاً قیمت و شرایط ارسال را اعلام کنید."
+      : "لطفاً موجودی، قیمت و زمان تأمین این قطعه را اعلام کنید."
+  ].filter(line => line !== "").join("\n");
+}
+
+function sendWhatsApp(message) {
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank", "noopener");
+}
+
+function sendSMS(message) {
+  const url = "sms:" + SMS_NUMBER + "?body=" +
+    encodeURIComponent(message);
+
+  window.location.href = url;
 }
 
 async function loadProducts() {
@@ -619,6 +721,7 @@ function selectVehicle(car) {
   sortFilter.value = "stock";
 
   buildCategoryOptions();
+  updateStats();
   renderProducts();
 
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -791,8 +894,8 @@ function openProductDetail(product) {
 
         ${available ? `
           <div class="order-box">
-            <h3>ثبت سفارش در واتساپ</h3>
-            <p class="hint">اطلاعات سفارش را وارد کنید تا پیام آماده سفارش در واتساپ باز شود.</p>
+            <h3>ثبت سفارش محصول</h3>
+            <p class="hint">اطلاعات سفارش را وارد کنید و روش ارسال پیام را انتخاب کنید.</p>
 
             <form class="order-form" id="orderForm">
               <div>
@@ -820,22 +923,32 @@ function openProductDetail(product) {
                   maxlength="500" placeholder="توضیحات سفارش..."></textarea>
               </div>
 
-              <button class="submit-order" type="submit">
-                ارسال سفارش در واتساپ
-              </button>
+              <div class="order-buttons">
+                <button class="send-btn send-whatsapp" type="button" id="sendWhatsAppOrder">
+                  ارسال سفارش با واتساپ
+                </button>
+                <button class="send-btn send-sms" type="button" id="sendSMSOrder">
+                  ارسال سفارش با پیامک
+                </button>
+              </div>
             </form>
           </div>
         ` : `
           <div class="unavailable-message">
             این قطعه در حال حاضر ناموجود ثبت شده است.
-            برای استعلام موجودی، قیمت یا زمان تأمین می‌توانید پیام بفرستید.
+            برای استعلام موجودی، قیمت یا زمان تأمین می‌توانید از واتساپ یا پیامک استفاده کنید.
           </div>
           <div class="order-box">
             <h3>استعلام قطعه</h3>
-            <p class="hint">پیام آماده شامل نام قطعه و مدل خودرو در واتساپ باز می‌شود.</p>
-            <button class="whatsapp-inquiry" id="inquiryButton" type="button">
-              استعلام موجودی در واتساپ
-            </button>
+            <p class="hint">پیام آماده شامل نام قطعه و مدل خودرو برای فروشگاه ارسال می‌شود.</p>
+            <div class="order-buttons">
+              <button class="send-btn send-whatsapp" id="inquiryWhatsApp" type="button">
+                استعلام با واتساپ
+              </button>
+              <button class="send-btn send-sms" id="inquirySMS" type="button">
+                استعلام با پیامک
+              </button>
+            </div>
           </div>
         `}
       </div>
@@ -844,8 +957,8 @@ function openProductDetail(product) {
   const orderForm = document.getElementById("orderForm");
 
   if (orderForm) {
-    orderForm.addEventListener("submit", event => {
-      event.preventDefault();
+    function getOrderDetails() {
+      if (!orderForm.reportValidity()) return null;
 
       const name = document.getElementById("customerName").value.trim();
       const phone = document.getElementById("customerPhone").value.trim();
@@ -854,51 +967,37 @@ function openProductDetail(product) {
 
       if (!name || !phone || !quantity || quantity < 1 || quantity > 999) {
         alert("لطفاً اطلاعات سفارش را به‌درستی تکمیل کنید.");
-        return;
+        return null;
       }
 
-      const message = [
-        "سلام، برای ثبت سفارش از AMR AUTO پیام می‌دهم.",
-        "",
-        "نام مشتری: " + name,
-        "شماره تماس: " + phone,
-        "",
-        "نام قطعه: " + (product.name || "-"),
-        "خودرو: " + (product.car || "-"),
-        "برند: " + (product.brand || "-"),
-        "شناسه محصول: " + (product.id ?? "-"),
-        "تعداد: " + quantity,
-        "",
-        "توضیحات: " + (note || "ندارد"),
-        "",
-        "لطفاً قیمت و شرایط ارسال را اعلام کنید."
-      ].join("\n");
+      return { name, phone, quantity, note };
+    }
 
-      window.open(
-        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
-        "_blank"
-      );
+    document.getElementById("sendWhatsAppOrder").addEventListener("click", () => {
+      const details = getOrderDetails();
+      if (!details) return;
+      sendWhatsApp(makeMessage(product, details));
+    });
+
+    document.getElementById("sendSMSOrder").addEventListener("click", () => {
+      const details = getOrderDetails();
+      if (!details) return;
+      sendSMS(makeMessage(product, details));
     });
   }
 
-  const inquiryButton = document.getElementById("inquiryButton");
+  const inquiryWhatsApp = document.getElementById("inquiryWhatsApp");
+  const inquirySMS = document.getElementById("inquirySMS");
 
-  if (inquiryButton) {
-    inquiryButton.addEventListener("click", () => {
-      const message = [
-        "سلام، از کاتالوگ AMR AUTO برای یک قطعه استعلام دارم.",
-        "",
-        "نام قطعه: " + (product.name || "-"),
-        "خودرو: " + (product.car || "-"),
-        "شناسه محصول: " + (product.id ?? "-"),
-        "",
-        "لطفاً موجودی، قیمت و شرایط تأمین را اعلام کنید."
-      ].join("\n");
+  if (inquiryWhatsApp) {
+    inquiryWhatsApp.addEventListener("click", () => {
+      sendWhatsApp(makeMessage(product));
+    });
+  }
 
-      window.open(
-        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
-        "_blank"
-      );
+  if (inquirySMS) {
+    inquirySMS.addEventListener("click", () => {
+      sendSMS(makeMessage(product));
     });
   }
 
